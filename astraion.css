@@ -164,3 +164,7 @@ section.projects[hidden]{display:none!important}
 .rbody{font-size:15.5px;color:#b7bdc4;max-width:62ch;font-weight:300}
 .rgo{position:relative;display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:999px;background:#fff;color:#07090c;font-size:14px;font-weight:500;white-space:nowrap}
 @media(max-width:800px){.rcard{grid-template-columns:1fr}.rgo{justify-self:start}}
+
+.story-actions .flbtn.rbtn{border-color:rgba(255,255,255,.35)}
+.story-actions .flbtn.rbtn svg:first-child{color:#8fc4f2}
+@media(max-width:600px){.story-actions .flbtn.rbtn .rp{display:none}.story-actions{flex-wrap:wrap}}
