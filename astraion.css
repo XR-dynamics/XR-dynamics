@@ -150,3 +150,17 @@ section.projects[hidden]{display:none!important}
 .feat .trow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
 .feat .trow img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.16);filter:grayscale(.5) brightness(.7);transition:filter .5s,transform .5s}
 .feat .trow img:hover{filter:none;transform:translateY(-3px)}
+
+/* research publications */
+.research{max-width:1200px;margin:0 auto;padding:clamp(50px,7vw,90px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)}
+.rcard{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(18px,3vw,36px);align-items:center;padding:clamp(24px,3vw,36px) clamp(22px,3vw,40px);border:1px solid rgba(255,255,255,.16);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));overflow:hidden;transition:border-color .35s,transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.rcard::before{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at 0 0,rgba(106,168,224,.16),transparent 60%);pointer-events:none}
+.rcard:hover{border-color:rgba(106,168,224,.55);transform:translateY(-3px);box-shadow:0 0 60px rgba(106,168,224,.15)}
+.ricon{position:relative;width:64px;height:64px;display:grid;place-items:center;border:1px solid rgba(143,196,242,.4);border-radius:14px;color:#8fc4f2;background:rgba(106,168,224,.07)}
+.ricon svg{width:36px;height:36px}
+.rtxt{position:relative;display:flex;flex-direction:column;gap:8px}
+.reyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#6aa8e0;font-weight:500}
+.rtitle{font-size:clamp(24px,3vw,36px);font-weight:600;letter-spacing:-.02em;color:#f3f5f7}
+.rbody{font-size:15.5px;color:#b7bdc4;max-width:62ch;font-weight:300}
+.rgo{position:relative;display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:999px;background:#fff;color:#07090c;font-size:14px;font-weight:500;white-space:nowrap}
+@media(max-width:800px){.rcard{grid-template-columns:1fr}.rgo{justify-self:start}}
