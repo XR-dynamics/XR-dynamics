@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050608;--bg2:#0a0c10;--text:#f3f5f7;--body:#b7bdc4;--muted:#7c838b;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--blue:#6aa8e0;--blue-hi:#8fc4f2;--glow:rgba(106,168,224,.35);--silver:linear-gradient(100deg,#fff 0%,#d9dee3 45%,#8e969e 100%);--max:1240px;--pad:clamp(20px,4vw,56px);--hh:66px}
+:root{--bg:#050608;--bg2:#0a0c10;--text:#f3f5f7;--body:#b7bdc4;--muted:#7c838b;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--blue:#6aa8e0;--red:#e5484d;--blue-hi:#8fc4f2;--glow:rgba(106,168,224,.35);--silver:linear-gradient(100deg,#fff 0%,#d9dee3 45%,#8e969e 100%);--max:1240px;--pad:clamp(20px,4vw,56px);--hh:66px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 40px)}
 body{background:var(--bg);color:var(--body);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -36,7 +36,7 @@ nav a.pill.solid{color:#07090c}
 @media(max-width:560px){.brand span{display:none}nav{gap:8px}.pill{padding:7px 12px}}
 
 /* type */
-.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--red);font-weight:500}
 .big{font-size:clamp(34px,5vw,64px);line-height:1.06;font-weight:600;letter-spacing:-.02em;color:var(--text)}
 .huge{font-size:clamp(46px,8vw,112px);line-height:.98;font-weight:700;letter-spacing:-.035em;color:var(--text)}
 .mid{font-size:clamp(22px,2.6vw,32px);line-height:1.2;font-weight:500;letter-spacing:-.015em;color:var(--text)}
@@ -95,12 +95,12 @@ section{position:relative}
 .card ul,.card ol{padding-left:0;list-style:none;counter-reset:n}
 .card li{position:relative;padding:8px 0 8px 40px;font-size:15.5px;color:var(--body);border-top:1px solid var(--line)}
 .card li:first-child{border-top:0}
-.card ol li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:12px;color:var(--text);font-weight:500}
+.card ol li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:12px;color:var(--red);font-weight:500}
 .card ul li::before{content:"";position:absolute;left:10px;top:20px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
 .card b,.card strong{color:var(--text);font-weight:500}
 .card.full{grid-column:1/-1}
 .tbl{width:100%;border-collapse:collapse;font-size:15px}
-.tbl th{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:left;padding:0 0 12px}
+.tbl th{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:500;text-align:left;padding:0 0 12px}
 .tbl td{padding:12px 0;border-top:1px solid var(--line);vertical-align:top;color:var(--body)}
 .tbl td:first-child{white-space:nowrap;padding-right:26px;color:var(--text)}
 .tw{overflow-x:auto}
