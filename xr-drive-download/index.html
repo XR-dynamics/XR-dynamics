@@ -143,8 +143,8 @@ footer a:hover{color:#fff}
     <h1 class="huge r r2"><span class="silver">Download XR-Drive.</span></h1>
     <p class="lead r r3">XR-Drive with vehicle dynamics. Race against AI cars with keyboard and mouse, or press Enter VR and sit in the car with a headset.</p>
     <div class="dl r r4">
-      <div class="dl-top"><span class="dot" id="dot"></span><strong id="st">Your download is starting…</strong></div>
-      <p class="dl-note" id="stn">If nothing happens in a few seconds, use the button below.</p>
+      <div class="dl-top"><span class="dot" id="dot" style="animation:none"></span><strong id="st">Ready to download</strong></div>
+      <p class="dl-note" id="stn">Press the button to download. The file is large and is hosted on Google Drive. If Drive says it cannot scan the file for viruses, choose <b>Download anyway</b>.</p>
       <div class="dl-row">
         <a class="btn primary lg" id="dlBtn" href="https://drive.usercontent.google.com/download?id=1P-tCmd--f165QTyeKyGLwuezAdXzEsJn&export=download&confirm=t">Download XR-Drive &darr;</a>
         <a class="btn lg" href="https://drive.google.com/file/d/1P-tCmd--f165QTyeKyGLwuezAdXzEsJn/view?usp=sharing" target="_blank" rel="noopener">Open on Google Drive</a>
@@ -267,30 +267,6 @@ footer a:hover{color:#fff}
 
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-
-  // start the download as soon as the page opens (add ?auto=0 to the address to skip)
-  var url=document.getElementById('dlBtn').href;
-  var st=document.getElementById('st'),stn=document.getElementById('stn'),dot=document.getElementById('dot');
-  function started(){
-    st.textContent='Download started';
-    stn.textContent='Check your Downloads folder, then follow the tutorial below. Nothing downloaded? Use the button.';
-    dot.style.animation='none';
-  }
-  function start(){
-    var f=document.createElement('iframe');
-    f.style.display='none';f.setAttribute('aria-hidden','true');f.src=url;
-    document.body.appendChild(f);
-    setTimeout(started,1200);
-  }
-  if(/[?&]auto=0/.test(location.search)){
-    st.textContent='Ready to download';stn.textContent='Press the button to download XR-Drive.';dot.style.animation='none';
-  }else{
-    setTimeout(start,700);
-  }
-  [document.getElementById('dlBtn'),document.getElementById('dlBtn2'),document.getElementById('navDl')].forEach(function(b){
-    if(b.id==='navDl')return;
-    b.addEventListener('click',function(){setTimeout(started,600)});
-  });
 
   // pause the tutorial video when it leaves the screen
   var tv=document.getElementById('tv');
