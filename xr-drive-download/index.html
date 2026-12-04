@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download XR-Drive · Unreal Engine VR driving project · XR Dynamics Lab</title>
+<meta name="description" content="Download the XR-Drive Unreal Engine project and learn how to run it on desktop and in VR: vehicle dynamics, racing against AI cars, keyboard and mouse or Meta Quest and SteamVR headsets.">
+<link rel="icon" href="../assets/xr-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050608;--bg2:#0a0c10;--text:#f3f5f7;--body:#b7bdc4;--muted:#7c838b;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--blue:#6aa8e0;--blue-hi:#8fc4f2;--glow:rgba(106,168,224,.35);--silver:linear-gradient(100deg,#fff 0%,#d9dee3 45%,#8e969e 100%);--max:1240px;--pad:clamp(20px,4vw,56px);--hh:66px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 40px)}
+body{background:var(--bg);color:var(--body);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;height:var(--hh);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.s{background:rgba(5,6,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:34px;width:auto}
+.brand span{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--text)}
+nav{display:flex;align-items:center;gap:26px}
+nav a{font-size:13.5px;color:#aeb4ba;transition:color .2s}
+nav a:hover{color:#fff}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--line2);border-radius:999px;color:var(--text);font-size:13px;transition:box-shadow .25s,border-color .25s,background .25s}
+nav a.pill{color:var(--text)}
+.pill:hover{border-color:var(--blue);box-shadow:0 0 22px var(--glow)}
+.pill.solid{background:#fff;color:#07090c;border-color:#fff;font-weight:500}
+nav a.pill.solid{color:#07090c}
+.pill.solid:hover{box-shadow:0 0 26px rgba(255,255,255,.35)}
+@media(max-width:900px){nav a:not(.pill){display:none}}
+@media(max-width:560px){.brand span{display:none}nav{gap:8px}.pill{padding:7px 12px}}
+
+/* type */
+.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--blue);font-weight:500}
+.big{font-size:clamp(34px,5vw,64px);line-height:1.06;font-weight:600;letter-spacing:-.02em;color:var(--text)}
+.huge{font-size:clamp(46px,8vw,112px);line-height:.98;font-weight:700;letter-spacing:-.035em;color:var(--text)}
+.mid{font-size:clamp(22px,2.6vw,32px);line-height:1.2;font-weight:500;letter-spacing:-.015em;color:var(--text)}
+.silver{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.lead{font-size:clamp(16px,1.5vw,19px);color:var(--body);max-width:56ch}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--text);font-family:inherit;transition:box-shadow .25s,border-color .25s,transform .25s}
+.btn:hover{transform:translateY(-1px);border-color:var(--blue);box-shadow:0 0 28px var(--glow)}
+.btn.primary{background:#fff;color:#07090c;border-color:#fff}
+.btn.primary:hover{box-shadow:0 0 34px rgba(255,255,255,.4)}
+.btn.lg{padding:17px 32px;font-size:15px}
+section{position:relative}
+.pad{padding:clamp(70px,10vw,120px) 0}
+
+/* hero */
+.hero{padding:calc(var(--hh) + clamp(50px,8vw,100px)) 0 clamp(60px,8vw,100px);overflow:hidden}
+.hero .bgimg{position:absolute;inset:0;background:url(../assets/poster/drive-dl/tutorial.jpg) center/cover;filter:grayscale(.7) brightness(.45)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,8,.95) 0%,rgba(5,6,8,.7) 55%,rgba(5,6,8,.25) 100%),linear-gradient(0deg,#050608 0%,rgba(5,6,8,0) 40%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .r{opacity:0;transform:translateY(22px);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+.r1{animation-delay:.1s}.r2{animation-delay:.25s}.r3{animation-delay:.42s}.r4{animation-delay:.58s}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero h1{margin:18px 0 24px}
+.dl{margin-top:36px;max-width:640px;padding:26px 28px;border:1px solid var(--line2);border-radius:14px;background:rgba(10,12,16,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dl-top{display:flex;align-items:center;gap:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 0 rgba(106,168,224,.55);animation:pulse 1.8s infinite;flex:none}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(106,168,224,0)}100%{box-shadow:0 0 0 0 rgba(106,168,224,0)}}
+.dl-top strong{font-weight:500;color:var(--text);font-size:16px}
+.dl-note{margin-top:10px;font-size:14px;color:var(--muted)}
+.dl-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.meta span{font-size:12px;letter-spacing:.06em;color:#c9cfd5;border:1px solid var(--line2);border-radius:999px;padding:5px 12px}
+
+/* video */
+.stage{position:relative;aspect-ratio:16/9;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#000;transition:box-shadow .35s,border-color .35s}
+.stage:hover{border-color:rgba(106,168,224,.5);box-shadow:0 0 50px rgba(106,168,224,.18)}
+.stage video{width:100%;height:100%;object-fit:cover}
+.stage::before,.stage::after{content:"";position:absolute;width:22px;height:22px;border:1px solid rgba(255,255,255,.35);pointer-events:none;z-index:2}
+.stage::before{top:14px;left:14px;border-right:0;border-bottom:0}
+.stage::after{bottom:14px;right:14px;border-left:0;border-top:0}
+.sec-head{max-width:760px;margin-bottom:44px}
+.sec-head .big,.sec-head .mid{margin-top:14px}
+.sec-head p{margin-top:16px}
+
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+@media(max-width:860px){.feats{grid-template-columns:1fr}}
+.ft{border-top:1px solid var(--line2);padding-top:20px}
+.ft h3{font-size:22px;font-weight:500;color:var(--text);letter-spacing:-.01em;margin-bottom:8px}
+.ft p{font-size:15.5px;color:var(--body)}
+/* tutorial */
+.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.byline{font-size:13px;color:var(--muted);margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:12px;padding:28px 28px 30px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
+.card h3{font-size:20px;font-weight:500;color:var(--text);margin-bottom:14px;letter-spacing:-.01em}
+.card ul,.card ol{padding-left:0;list-style:none;counter-reset:n}
+.card li{position:relative;padding:8px 0 8px 40px;font-size:15.5px;color:var(--body);border-top:1px solid var(--line)}
+.card li:first-child{border-top:0}
+.card ol li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:12px;color:var(--blue-hi);font-weight:500}
+.card ul li::before{content:"";position:absolute;left:10px;top:20px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.card b,.card strong{color:var(--text);font-weight:500}
+.card.full{grid-column:1/-1}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);font-weight:500;text-align:left;padding:0 0 12px}
+.tbl td{padding:12px 0;border-top:1px solid var(--line);vertical-align:top;color:var(--body)}
+.tbl td:first-child{white-space:nowrap;padding-right:26px;color:var(--text)}
+.tw{overflow-x:auto}
+kbd{display:inline-block;min-width:26px;text-align:center;padding:2px 8px;margin:0 2px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;background:rgba(255,255,255,.05);font-family:inherit;font-size:13px;color:var(--text);font-weight:500}
+.evr{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin:6px 0 22px;padding:18px 22px;border:1px solid var(--line2);border-radius:12px;background:rgba(106,168,224,.06)}
+.evr img{border-radius:10px;width:300px;height:auto;box-shadow:0 0 34px rgba(106,168,224,.25)}
+.evr p{flex:1;min-width:240px;font-size:16px;color:#c9cfd5}
+.tip{margin-top:18px;padding:14px 18px;border-left:2px solid var(--blue);background:rgba(106,168,224,.07);border-radius:0 8px 8px 0;font-size:14.5px;color:#c9cfd5}
+
+/* cta */
+.cta{text-align:center}
+.cta .big{max-width:16ch;margin:16px auto 28px}
+.cta .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a:hover{color:#fff}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.hero .r{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <a class="brand" href="../" aria-label="XR Dynamics Lab"><img src="../assets/xr-mark.png" alt="" width="64" height="34"><span>XR-Drive</span></a>
+  <nav>
+    <a href="../#projects">Projects</a>
+    <a href="#video">Video</a>
+    <a href="#tutorial">Tutorial</a>
+    <a href="../xr-drive/">XR-Drive page</a>
+    <a href="../xr-projects/">XR-Projects</a>
+    <a class="pill solid" href="#get" id="navDl">Download</a>
+  </nav>
+</header>
+
+<section class="hero" id="get">
+  <div class="bgimg" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow r r1">XR Dynamics Lab · Unreal Engine project</p>
+    <h1 class="huge r r2"><span class="silver">Download XR-Drive.</span></h1>
+    <p class="lead r r3">XR-Drive with vehicle dynamics. Race against AI cars with keyboard and mouse, or press Enter VR and sit in the car with a headset.</p>
+    <div class="dl r r4">
+      <div class="dl-top"><span class="dot" id="dot"></span><strong id="st">Your download is starting…</strong></div>
+      <p class="dl-note" id="stn">If nothing happens in a few seconds, use the button below.</p>
+      <div class="dl-row">
+        <a class="btn primary lg" id="dlBtn" href="https://drive.usercontent.google.com/download?id=1P-tCmd--f165QTyeKyGLwuezAdXzEsJn&export=download&confirm=t">Download XR-Drive &darr;</a>
+        <a class="btn lg" href="https://drive.google.com/file/d/1P-tCmd--f165QTyeKyGLwuezAdXzEsJn/view?usp=sharing" target="_blank" rel="noopener">Open on Google Drive</a>
+      </div>
+      <div class="meta"><span>Windows 10 / 11</span><span>Desktop and VR</span><span>Unreal Engine 5</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="video">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">See it first</p>
+      <h2 class="big">From the desktop <span class="silver">into the driver&rsquo;s seat.</span></h2>
+      <p class="lead">Start on the track, press Enter VR (F2) to connect to your VR headset, grab the wheel, and come back to the desktop control panel.</p>
+    </div>
+    <div class="stage reveal"><video id="tv" controls playsinline preload="none" poster="../assets/poster/drive-dl/tutorial.jpg" src="../assets/video/drive-dl/tutorial.mp4"></video></div>
+    <div class="feats reveal">
+      <div class="ft"><h3>Vehicle dynamics</h3><p>A physics-based car that behaves like a car.</p></div>
+      <div class="ft"><h3>Race against AI cars</h3><p>Take on computer-driven opponents on the track.</p></div>
+      <div class="ft"><h3>Natural interaction</h3><p>Open the door, grab the wheel and interact with the system, with your hands in VR.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="tutorial">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Tutorial</p>
+      <h2 class="big">XR Drive: <span class="silver">running the game</span> on desktop and in VR.</h2>
+      <p class="lead">XR Drive starts on the desktop on the race track, with vehicle dynamics and AI cars to race against. Drive with keyboard and mouse, or press Enter VR to sit in the car with a headset.</p>
+      <p class="byline">Dec 4, 2026 &middot; @surjit</p>
+    </div>
+
+    <div class="grid">
+      <div class="card reveal">
+        <h3>What you need</h3>
+        <ul>
+          <li>A <b>Windows 10/11</b> PC with a recent NVIDIA or AMD graphics card.</li>
+          <li>The game folder (it contains the .exe), copied anywhere <b>outside OneDrive</b>.</li>
+          <li><b>Optional, for VR:</b> a PC VR headset, either Meta Quest 2/3 through Quest Link or Air Link, or any SteamVR headset, with its PC app installed.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>Start the game</h3>
+        <ol>
+          <li>Open the game folder and double-click the .exe.</li>
+          <li>The game opens on the desktop: your car stands on the track in D, with the control panel on the right and the <b>Enter VR</b> button top left.</li>
+          <li>No headset is needed for this. You can drive straight away.</li>
+        </ol>
+      </div>
+
+      <div class="card full reveal">
+        <h3>Drive without VR</h3>
+        <div class="tw"><table class="tbl">
+          <thead><tr><th>Key / mouse</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>W</kbd> <kbd>S</kbd> or <kbd>&uarr;</kbd> <kbd>&darr;</kbd></td><td>Throttle / brake</td></tr>
+            <tr><td><kbd>A</kbd> <kbd>D</kbd> or <kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>Steer</td></tr>
+            <tr><td><kbd>E</kbd> <kbd>Q</kbd></td><td>Gear selector toward D / toward P (R and P only below 5 km/h)</td></tr>
+            <tr><td><kbd>C</kbd></td><td>Next camera (cockpit, chase, side, front&hellip;)</td></tr>
+            <tr><td>Mouse drag</td><td>Look around (cockpit) or orbit the car (outside cameras)</td></tr>
+            <tr><td>Mouse wheel / middle button</td><td>Zoom / reset the view</td></tr>
+            <tr><td><kbd>H</kbd> &middot; <kbd>O</kbd> &middot; <kbd>B</kbd></td><td>Headlights &middot; driver door &middot; rear lid</td></tr>
+            <tr><td><kbd>Tab</kbd></td><td>Minimize / expand the control panel</td></tr>
+            <tr><td><kbd>Esc</kbd> twice</td><td>Quit</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card full reveal">
+        <h3>Enter VR</h3>
+        <div class="evr"><img src="../assets/poster/drive-dl/enter-vr.png" alt="The Enter VR button, top left of the game window" width="300" height="100"><p><b>Press Enter VR (top left, or <kbd>F2</kbd>) and the game connects to your VR headset.</b> The headset must be connected to the PC first.</p></div>
+        <ol>
+          <li><b>Connect the headset to the PC before pressing the button.</b> Quest: open the Meta Quest Link app on the PC, then turn on Link or Air Link in the headset. Other headsets: start SteamVR.</li>
+          <li>In the game, click <b>Enter VR</b> (top left) or press <kbd>F2</kbd>.</li>
+          <li>Put the headset on: you are in the driver&rsquo;s seat with your VR hands. Grab the wheel with the grip buttons; <b>right trigger is throttle, left trigger is brake</b>.</li>
+          <li>Seat in the wrong place? Sit upright, look straight ahead and recentre (<kbd>Backspace</kbd>, or the headset&rsquo;s own recentre).</li>
+          <li>To go back to the desktop, press <kbd>F2</kbd> on the keyboard. Quit with <kbd>Esc</kbd> twice.</li>
+        </ol>
+        <p class="tip">No headset connected? The game shows <b>No VR headset found</b> and you simply keep driving on the desktop.</p>
+      </div>
+
+      <div class="card full reveal">
+        <h3>If something goes wrong</h3>
+        <div class="tw"><table class="tbl">
+          <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>No VR headset found</td><td>Start Quest Link / SteamVR first, then press Enter VR again.</td></tr>
+            <tr><td>Black screen in the headset</td><td>Take the headset off and on, or press <kbd>F2</kbd> twice.</td></tr>
+            <tr><td>Scene too dark or too bright</td><td>Control panel &rarr; Scene &rarr; Light slider.</td></tr>
+            <tr><td>Game runs slowly</td><td>Control panel &rarr; Graphics &rarr; Medium or Low.</td></tr>
+            <tr><td>Car rolls or is stuck</td><td>Gear selector to D (<kbd>E</kbd> key), brake with <kbd>S</kbd>.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad cta">
+  <div class="wrap reveal">
+    <p class="eyebrow">Ready</p>
+    <h2 class="big"><span class="silver">Get XR-Drive and drive.</span></h2>
+    <div class="row">
+      <a class="btn primary lg" id="dlBtn2" href="https://drive.usercontent.google.com/download?id=1P-tCmd--f165QTyeKyGLwuezAdXzEsJn&export=download&confirm=t">Download XR-Drive &darr;</a>
+      <a class="btn lg" href="https://calendly.com/xrdynamics/30min" target="_blank" rel="noopener">Book a call</a>
+      <a class="btn lg" href="../xr-drive/">About XR-Drive</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>XR Dynamics Lab · Immersive control · Simulation · Robotics · Physical AI</span><a href="../xr-projects/">Back to all projects</a></div></footer>
+
+<script>
+(function(){
+  var hd=document.getElementById('hd');
+  function sc(){hd.classList.toggle('s',scrollY>30)}sc();addEventListener('scroll',sc,{passive:true});
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  // start the download as soon as the page opens (add ?auto=0 to the address to skip)
+  var url=document.getElementById('dlBtn').href;
+  var st=document.getElementById('st'),stn=document.getElementById('stn'),dot=document.getElementById('dot');
+  function started(){
+    st.textContent='Download started';
+    stn.textContent='Check your Downloads folder, then follow the tutorial below. Nothing downloaded? Use the button.';
+    dot.style.animation='none';
+  }
+  function start(){
+    var f=document.createElement('iframe');
+    f.style.display='none';f.setAttribute('aria-hidden','true');f.src=url;
+    document.body.appendChild(f);
+    setTimeout(started,1200);
+  }
+  if(/[?&]auto=0/.test(location.search)){
+    st.textContent='Ready to download';stn.textContent='Press the button to download XR-Drive.';dot.style.animation='none';
+  }else{
+    setTimeout(start,700);
+  }
+  [document.getElementById('dlBtn'),document.getElementById('dlBtn2'),document.getElementById('navDl')].forEach(function(b){
+    if(b.id==='navDl')return;
+    b.addEventListener('click',function(){setTimeout(started,600)});
+  });
+
+  // pause the tutorial video when it leaves the screen
+  var tv=document.getElementById('tv');
+  new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)tv.pause()})},{threshold:.05}).observe(tv);
+})();
+</script>
+</body>
+</html>
