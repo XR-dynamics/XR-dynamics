@@ -67,6 +67,13 @@ kbd{font-family:inherit;font-size:12px;padding:1px 7px;border:1px solid var(--li
 .vid{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .vid video{width:100%;height:100%;object-fit:cover}
 .cap{position:absolute;left:14px;bottom:12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.75);text-shadow:0 1px 8px #000}
+.more{max-width:1100px;margin:0 auto;padding:clamp(40px,6vw,80px) var(--pad) 60px;text-align:center}
+.more h2{font-size:clamp(24px,3vw,36px);font-weight:600;letter-spacing:-.02em;color:var(--text);margin:10px 0 8px}
+.more p.l{max-width:52ch;margin:0 auto 26px;font-size:15.5px;color:var(--body)}
+.more .vid{aspect-ratio:16/9;text-align:left}
+.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+.hint:hover{color:var(--text)}
+@media(max-width:1239px){.hint{display:none}}
 @media(max-width:1239px){.track{height:250px}}
 @media(max-width:480px){.track{height:300px}}
 </style>
@@ -124,10 +131,18 @@ kbd{font-family:inherit;font-size:12px;padding:1px 7px;border:1px solid var(--li
   </div>
 
   <div class="vid">
-    <video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/pilot/reel.jpg" src="../assets/video/pilot/reel.mp4"></video>
+    <video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/pilot/reel.jpg" src="../assets/video/pilot/reel.mp4?v=2"></video>
     <span class="cap">Scenes from the XR-Pilot desktop interface</span>
   </div>
 </main>
+<a class="hint" href="#hands" style="position:absolute;top:calc(100svh - 38px)">Cockpit in action &darr;</a>
+
+<section class="more" id="hands">
+  <p class="eyebrow">Hands on the cockpit</p>
+  <h2>Operate every control with your own hands</h2>
+  <p class="l">Grab the stick, flip the switches, push the throttle. Meta XR hand tracking in the XR-Pilot cockpit.</p>
+  <div class="vid"><video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/pilot/hands.jpg" src="../assets/video/pilot/hands.mp4?v=2"></video></div>
+</section>
 
 <script>
 (function(){
