@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XR-Pilot · Download the VR jet sample · XR Dynamics Lab</title>
+<meta name="description" content="Download the XR-Pilot sample (Unreal Engine 5 VR jet cockpit) or get the full project on Fab, with the key steps to run it on desktop and in VR.">
+<link rel="icon" href="../assets/xr-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050608;--text:#f3f5f7;--body:#b7bdc4;--muted:#7c838b;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);--red:#e5484d;--blue:#6aa8e0;--glow:rgba(106,168,224,.35);--silver:linear-gradient(100deg,#fff 0%,#d9dee3 45%,#8e969e 100%);--pad:clamp(20px,4vw,56px);--hh:64px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{color:var(--body);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+video,img{display:block;max-width:100%}
+header{position:fixed;inset:0 0 auto 0;height:var(--hh);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);background:rgba(5,6,8,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:32px;width:auto}
+.brand span{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--text)}
+nav{display:flex;align-items:center;gap:22px}
+nav a{font-size:13.5px;color:#aeb4ba;transition:color .2s}
+nav a:hover{color:#fff}
+@media(max-width:700px){nav a:nth-child(-n+2){display:none}.brand span{display:none}}
+
+main{min-height:100svh;padding:calc(var(--hh) + 28px) var(--pad) 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1440px;margin:0 auto}
+@media(min-width:1240px){main{height:100svh;min-height:560px}}
+@media(max-width:1239px){main{grid-template-columns:1fr;gap:28px}.vid{order:-1}}
+
+.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--red);font-weight:500}
+h1{font-size:clamp(40px,5.2vw,72px);line-height:1;font-weight:700;letter-spacing:-.035em;margin:12px 0 14px;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.lead{font-size:clamp(15px,1.3vw,17px);color:var(--body);max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-size:14px;font-weight:500;border:1px solid var(--line2);color:var(--text);background:transparent;transition:box-shadow .25s,border-color .25s,transform .25s}
+.btn:hover{transform:translateY(-1px);border-color:var(--blue);box-shadow:0 0 26px var(--glow)}
+.btn.primary{background:#fff;color:#07090c;border-color:#fff}
+.btn.primary:hover{box-shadow:0 0 32px rgba(255,255,255,.4)}
+.sub{margin-top:10px;font-size:12.5px;color:var(--muted)}
+
+/* slides */
+.deck{margin-top:26px;border:1px solid var(--line);border-radius:14px;background:rgba(12,14,18,.7);overflow:hidden}
+.track{position:relative;height:236px}
+.sl{position:absolute;inset:0;padding:22px 24px 8px;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .35s,transform .35s,visibility .35s}
+.sl.on{opacity:1;visibility:visible;transform:none}
+.sl.out{transform:translateX(-18px)}
+.sl .n{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--red);font-weight:500}
+.sl h2{font-size:21px;font-weight:600;letter-spacing:-.01em;color:var(--text);margin:6px 0 10px}
+.sl ul{list-style:none}
+.sl li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.5;color:#c9cfd5;margin:5px 0}
+.sl li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.sl b{font-weight:500;color:var(--text)}
+kbd{font-family:inherit;font-size:12px;padding:1px 7px;border:1px solid var(--line2);border-radius:5px;background:rgba(255,255,255,.06);color:var(--text)}
+.sl table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}
+.sl td{padding:4px 0;border-top:1px solid var(--line);vertical-align:top}
+.sl tr:first-child td{border-top:0}
+.sl td:first-child{color:var(--text);padding-right:14px;width:42%}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 12px 24px;border-top:1px solid var(--line)}
+.dots{display:flex;gap:8px}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.22);cursor:pointer;padding:0;transition:background .2s,transform .2s}
+.dots button.on{background:var(--red);transform:scale(1.25)}
+.arrows{display:flex;gap:8px}
+.arrows button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--text);font-size:16px;cursor:pointer;font-family:inherit;transition:border-color .2s,box-shadow .2s}
+.arrows button:hover{border-color:var(--blue);box-shadow:0 0 16px var(--glow)}
+
+/* video */
+.vid{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.vid video{width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;left:14px;bottom:12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.75);text-shadow:0 1px 8px #000}
+@media(max-width:1239px){.track{height:250px}}
+@media(max-width:480px){.track{height:300px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../" aria-label="XR Dynamics Lab"><img src="../assets/xr-mark.png" alt="" width="64" height="34"><span>XR-Pilot</span></a>
+  <nav><a href="../">Home</a><a href="../xr-flight/">XR-Flight</a><a href="../xr-projects/">XR-Projects</a></nav>
+</header>
+
+<main>
+  <div class="txt">
+    <p class="eyebrow">VR project · Unreal Engine 5</p>
+    <h1>XR-Pilot</h1>
+    <p class="lead">Sit in the cockpit of a jet on the runway and fly with your own hands. Try the sample, or get the full project on Fab.</p>
+    <div class="btns">
+      <a class="btn primary" id="dl" href="https://drive.google.com/file/d/1h6QowWo2-6lGh-uokTd7NNGNsY9n8Jk0/view?usp=sharing" target="_blank" rel="noopener">Download the sample &darr;</a>
+      <a class="btn" href="https://www.fab.com/listings/ada75ae8-428f-4019-a48c-75e329cd2d86" target="_blank" rel="noopener">Full project on Fab &nearr;</a>
+    </div>
+    <p class="sub">Sample on Google Drive, to try. Windows 10/11 · Meta Quest 2/3 or SteamVR</p>
+
+    <div class="deck" id="deck" aria-label="How to run XR-Pilot">
+      <div class="track">
+        <section class="sl on"><p class="n">1 / 6 · Start</p><h2>Run the game</h2><ul>
+          <li>Copy the game folder <b>outside OneDrive</b>, then double-click the <b>.exe</b>.</li>
+          <li>The jet waits on the runway. Look around: <b>drag</b> to orbit, <b>wheel</b> to zoom, <b>middle button</b> to reset.</li>
+          <li><kbd>Esc</kbd> twice to quit.</li></ul></section>
+        <section class="sl"><p class="n">2 / 6 · VR</p><h2>Enter VR</h2><ul>
+          <li><b>Connect the headset first.</b> Quest: open the Meta Quest Link app, turn on Link or Air Link. Other headsets: start SteamVR.</li>
+          <li>In the game press <b>Enter VR</b> (top left) or <kbd>F2</kbd>. Put the headset on.</li>
+          <li>Seat off? Sit upright, look ahead, press <kbd>Backspace</kbd>. <kbd>F2</kbd> returns to the desktop.</li></ul></section>
+        <section class="sl"><p class="n">3 / 6 · Controls</p><h2>Fly with your hands</h2><ul>
+          <li><b>Stick (right hand):</b> hold grip on it, move your hand to pitch and roll.</li>
+          <li><b>Throttle (left hand):</b> hold grip and push forward.</li>
+          <li><b>Switches and screens:</b> touch with your finger.</li></ul></section>
+        <section class="sl"><p class="n">4 / 6 · Flight</p><h2>Take off and land</h2><ul>
+          <li><b>Take-off:</b> park brake off, throttle past ~12 %. At ~150 kt pull gently back, then gear up.</li>
+          <li><b>Landing:</b> ~180 kt gear down, ~150 to 160 kt on approach, idle and a slight flare at the threshold.</li>
+          <li>Small, smooth hand movements: the stick is sensitive.</li></ul></section>
+        <section class="sl"><p class="n">5 / 6 · Weather</p><h2>Weather, day and night</h2><ul>
+          <li>In VR point a controller at <b>WEATHER</b> and pull the trigger.</li>
+          <li>Choose <b>Clear, Rain or Snow</b>, intensity, wind and time of day.</li>
+          <li>On the desktop the same panel is top right (<kbd>H</kbd> hides it).</li></ul></section>
+        <section class="sl"><p class="n">6 / 6 · Help</p><h2>If something goes wrong</h2><table>
+          <tr><td>No VR headset found</td><td>Start Quest Link or SteamVR, then press Enter VR again.</td></tr>
+          <tr><td>Black screen in headset</td><td>Press <kbd>F2</kbd> twice, or take the headset off and on.</td></tr>
+          <tr><td>Hands do not grab</td><td>Put your hand on the stick, then hold grip.</td></tr>
+          <tr><td>Runs slowly</td><td>Set the headset to 72 Hz in the Link app.</td></tr></table></section>
+      </div>
+      <div class="bar">
+        <div class="dots" id="dots"></div>
+        <div class="arrows"><button id="prev" aria-label="Previous">&larr;</button><button id="next" aria-label="Next">&rarr;</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vid">
+    <video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/pilot/reel.jpg" src="../assets/video/pilot/reel.mp4"></video>
+    <span class="cap">Scenes from the XR-Pilot desktop interface</span>
+  </div>
+</main>
+
+<script>
+(function(){
+  var s=[].slice.call(document.querySelectorAll('.sl')),dots=document.getElementById('dots'),i=0,t0=0;
+  s.forEach(function(_,k){var b=document.createElement('button');b.setAttribute('aria-label','Step '+(k+1));b.onclick=function(){go(k)};dots.appendChild(b)});
+  function go(k){
+    k=(k+s.length)%s.length;if(k===i)return;
+    s[i].classList.remove('on');s[i].classList.add('out');var o=s[i];setTimeout(function(){o.classList.remove('out')},360);
+    i=k;s[i].classList.add('on');paint();
+  }
+  function paint(){[].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)})}
+  paint();
+  document.getElementById('prev').onclick=function(){go(i-1)};
+  document.getElementById('next').onclick=function(){go(i+1)};
+  addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+  var d=document.getElementById('deck');
+  d.addEventListener('touchstart',function(e){t0=e.touches[0].clientX},{passive:true});
+  d.addEventListener('touchend',function(e){var x=e.changedTouches[0].clientX-t0;if(Math.abs(x)>40)go(i+(x<0?1:-1))},{passive:true});
+})();
+</script>
+</body>
+</html>
