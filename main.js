@@ -632,8 +632,23 @@ addEventListener("resize", moveInk);
 document.fonts && document.fonts.ready.then(moveInk);
 
 /* deep links: #vehicle, #flight-dynamics ... and old project anchors */
+/* the full project list is collapsed on the home page until asked for */
+const projSec = document.getElementById("projects"), projBtn = document.getElementById("projToggle");
+function setProjects(open, scroll) {
+  if (!projSec) return;
+  projSec.classList.toggle("collapsed", !open);
+  if (projBtn) { projBtn.setAttribute("aria-expanded", open); projBtn.innerHTML = open ? "Hide all projects &uarr;" : "See all projects &darr;"; }
+  if (open) {
+    moveInk(); dispatchEvent(new Event("resize"));
+    if (scroll) projSec.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+}
+if (projBtn) projBtn.addEventListener("click", () => setProjects(projSec.classList.contains("collapsed"), true));
+
 function fromHash(first) {
   const h = decodeURIComponent(location.hash.slice(1));
+  if (h === "projects" || panels[h] || PBYID[h]) setProjects(true, false);
+  if (h === "projects") setTimeout(() => projSec.scrollIntoView({ behavior: "auto", block: "start" }), 60);
   if (panels[h]) { activate(h, { hash: false, scroll: !first }); if (!first) return; }
   else if (PBYID[h]) {
     activate(PBYID[h].cid, { hash: false, scroll: false, instant: true });

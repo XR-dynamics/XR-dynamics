@@ -168,3 +168,16 @@ section.projects[hidden]{display:none!important}
 .story-actions .flbtn.rbtn{border-color:rgba(255,255,255,.35)}
 .story-actions .flbtn.rbtn svg:first-child{color:#8fc4f2}
 @media(max-width:600px){.story-actions .flbtn.rbtn .rp{display:none}.story-actions{flex-wrap:wrap}}
+
+/* home: duo / trio media layouts, ghost button, collapsible project list */
+.feat .cm.duo{display:grid;grid-template-columns:1fr;gap:14px}
+.feat .cm.duo .fr{aspect-ratio:16/9}
+.feat .cm.trio{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.feat .cm.trio .fr{aspect-ratio:16/10}
+.feat .cm.trio .fr:first-child{grid-column:1/-1;aspect-ratio:16/8}
+.feat .cb{display:flex;flex-wrap:wrap;gap:12px}
+.feat .fbtn.ghost{background:transparent;color:#f3f5f7;border-color:rgba(255,255,255,.4)}
+.feat .fbtn.ghost:hover{border-color:#fff;box-shadow:0 0 30px rgba(255,255,255,.18)}
+.feat button.fbtn{font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.projects.collapsed{display:none}
+@media(max-width:900px){.feat .cm.trio .fr:first-child{aspect-ratio:16/9}}

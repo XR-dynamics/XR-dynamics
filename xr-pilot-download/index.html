@@ -11,7 +11,8 @@
 <style>
 :root{--bg:#050608;--text:#f3f5f7;--body:#b7bdc4;--muted:#7c838b;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);--red:#e5484d;--blue:#6aa8e0;--glow:rgba(106,168,224,.35);--silver:linear-gradient(100deg,#fff 0%,#d9dee3 45%,#8e969e 100%);--pad:clamp(20px,4vw,56px);--hh:64px}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--bg)}
+html{background:var(--bg)}body{background:transparent}
+.bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.5;filter:saturate(.85)}.bgs{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(5,6,8,.94) 0%,rgba(5,6,8,.68) 55%,rgba(5,6,8,.9) 100%)}
 body{color:var(--body);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 video,img{display:block;max-width:100%}
@@ -79,6 +80,7 @@ kbd{font-family:inherit;font-size:12px;padding:1px 7px;border:1px solid var(--li
 </style>
 </head>
 <body>
+<video class="bgv" autoplay muted loop playsinline preload="metadata" aria-hidden="true" poster="../assets/poster/home/pilot-sim.jpg" src="../assets/video/home/pilot-sim.mp4"></video><div class="bgs" aria-hidden="true"></div>
 <header>
   <a class="brand" href="../" aria-label="XR Dynamics Lab"><img src="../assets/xr-mark.png" alt="" width="64" height="34"><span>XR-Pilot</span></a>
   <nav><a href="../">Home</a><a href="../xr-flight/">XR-Flight</a><a href="../xr-projects/">XR-Projects</a></nav>
