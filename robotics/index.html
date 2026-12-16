@@ -268,6 +268,7 @@ footer a:hover{color:#fff}
 @media(max-width:900px){.insp-top,.insp-fit{grid-template-columns:1fr}.ifeat{grid-template-columns:1fr}}
 @media(min-width:601px) and (max-width:900px){.ifeat{grid-template-columns:1fr 1fr}}
 .hero h1.huge.rl{font-size:clamp(34px,4.9vw,76px);line-height:1.02;max-width:none}.hero video{transform:scale(1.12)}.rlk{position:relative}.rlk .big{max-width:14ch}.rl-badge{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:8px 16px;border:1px solid rgba(106,168,224,.55);border-radius:999px;color:var(--blue-hi);font-size:12px;letter-spacing:.22em;text-transform:uppercase;box-shadow:0 0 28px var(--glow)}.rl-badge i{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px var(--glow)}
+.rlcol{display:grid;gap:14px}.snaps{display:grid;grid-template-columns:1fr 1fr;gap:14px}.snaps img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line2);border-radius:12px}
 </style>
 </head>
 <body>
@@ -277,7 +278,7 @@ footer a:hover{color:#fff}
     <a href="../#projects">Projects</a>
     <a href="#capabilities">Capabilities</a>
     <a href="#learning">Reinforcement learning</a>
-    <a href="#reel">In action</a>
+    <a href="#reel">Footage</a>
     <a href="#applications">Applications</a>
     <a href="../xr-projects/">XR-Projects</a>
     <a class="pill solid book" href="https://calendly.com/xrdynamics/30min" target="_blank" rel="noopener">Book a call</a>
@@ -288,11 +289,11 @@ footer a:hover{color:#fff}
 <main>
 <section class="hero" id="top">
   <video autoplay muted loop playsinline preload="auto" poster="../assets/poster/rb/rl.jpg" aria-hidden="true"><source src="../assets/video/reinforcement-learning.mp4" type="video/mp4"></video>
-  <div class="shade"></div><div class="spot" id="spot"></div><div class="scan"></div>
+  <div class="shade"></div><div class="spot" id="spot"></div>
   <div class="hero-in">
     <p class="eyebrow r r1">Robotics &amp; Physical AI</p>
-    <h1 class="huge rl r r2"><span class="silver">Reinforcement Learning.</span><br><span class="dim">Robots that practise first.</span></h1>
-    <p class="lead r r3">Humanoid and legged robots learn control policies by trial and reward inside a physics-based Unreal Engine warehouse, then connect to robot software through ROS 2, so behaviour is trained and tested in simulation before it reaches real hardware.</p>
+    <h1 class="huge rl r r2"><span class="silver">Reinforcement learning for robots.</span><br><span class="dim">In simulation, before hardware.</span></h1>
+    <p class="lead r r3">Humanoid and legged robots learn their control policies in a physics-based Unreal Engine warehouse. A ROS 2 bridge connects them to robot software, so behaviour can be trained and tested in simulation before it reaches real hardware.</p>
     <div class="cta-row r r4">
       <button class="btn primary" type="button" id="demoBtn">&#9654;&nbsp; Watch the Demo</button>
       <a class="btn" href="https://calendly.com/xrdynamics/30min" target="_blank" rel="noopener">Discuss Your Application</a>
@@ -304,19 +305,19 @@ footer a:hover{color:#fff}
 <section class="pad" id="capabilities">
   <div class="wrap">
     <div class="intro">
-      <div class="reveal"><p class="eyebrow">What it does</p><h2 class="big">Learn in simulation. <span class="silver">Act in the real world.</span></h2></div>
-      <p class="lead reveal">One simulated warehouse, three jobs: let robots learn their skills through reinforcement learning, run them against real robot software through ROS 2, and guide them from a headset when a human touch is needed.</p>
+      <div class="reveal"><p class="eyebrow">What it does</p><h2 class="big">Train in simulation, <span class="silver">test before hardware.</span></h2></div>
+      <p class="lead reveal">A simulated warehouse with humanoid and legged robots. They learn through reinforcement learning, connect to robot software through ROS 2, and can also be controlled from a headset.</p>
     </div>
     <div class="caps">
       <article class="cap reveal"><span class="n">01</span>
         <img class="ct" src="../assets/poster/rb/tile-rl.jpg" alt="Legged and humanoid robots in a simulated warehouse" width="800" height="500" loading="lazy">
-        <h3>Reinforcement Learning</h3><p>Robots improve through trial, reward and repetition in physics-based simulation, learning control policies instead of following scripted motions.</p></article>
+        <h3>Reinforcement Learning</h3><p>Robots learn control policies by trying actions and getting rewarded in physics-based simulation, instead of following scripted motions.</p></article>
       <article class="cap reveal"><span class="n">02</span>
         <img class="ct" src="../assets/poster/rb/tile-sim.jpg" alt="Humanoid robot handling a large box" width="800" height="500" loading="lazy">
         <h3>RoboGym Warehouse</h3><p>Humanoid and legged robots pick, carry and place boxes in an Unreal Engine warehouse connected to ROS 2.</p></article>
       <article class="cap reveal"><span class="n">03</span>
         <img class="ct" src="../assets/poster/rb/tile-teleop.jpg" alt="Humanoid robot controlled through XR teleoperation" width="800" height="500" loading="lazy">
-        <h3>XR Teleoperation</h3><p>Head and hand motion from a headset drives a robot's body and arms, so one operator can handle precise tasks and show the robot how.</p></article>
+        <h3>XR Teleoperation</h3><p>Head and hand motion from a headset drives a robot's body and arms, so an operator can do precise tasks and demonstrate them.</p></article>
     </div>
   </div>
 </section>
@@ -326,22 +327,22 @@ footer a:hover{color:#fff}
     <div class="insp-top">
       <div class="reveal">
         <p class="eyebrow">REINFORCEMENT LEARNING</p>
-        <h2 class="big">Try. Score. Repeat. <span class="silver">Until it learns.</span></h2>
-        <p class="lead">Instead of hard-coding every motion, the robot acts in a physics-based simulation, gets rewarded for good behaviour and improves over many attempts. The same environment provides the sensors and the physics, so what it learns is grounded in how the world pushes back.</p>
-        <span class="rl-badge"><i></i>Learning, not scripting</span>
+        <h2 class="big">How the robots <span class="silver">learn.</span></h2>
+        <p class="lead">The robot acts in a physics-based simulation and receives a reward for good behaviour. Over many attempts it improves. The simulation also supplies the sensors and the physics, so the robot learns from realistic contact and weight.</p>
       </div>
-      <figure class="ivid reveal"><video muted loop playsinline preload="none" autoplay poster="../assets/poster/rb/rl-vid.jpg" data-src="../assets/video/reinforcement-learning.mp4" aria-label="Robots in a simulated warehouse learning through reinforcement learning"></video><i class="k tl"></i><i class="k br"></i></figure>
+      <div class="rlcol reveal"><figure class="ivid"><video muted loop playsinline preload="none" autoplay poster="../assets/poster/rb/rl-vid.jpg" data-src="../assets/video/rb/robogym-clean.mp4" aria-label="RoboGym: humanoid and legged robots in a simulated warehouse"></video><i class="k tl"></i><i class="k br"></i></figure>
+        <div class="snaps"><img src="../assets/poster/rb/snap-9.jpg" alt="Humanoid robot next to a large box in the RoboGym warehouse" width="960" height="540" loading="lazy"><img src="../assets/poster/rb/snap-21.jpg" alt="Humanoid robot carrying a box, legged robots behind it" width="960" height="540" loading="lazy"></div></div>
     </div>
 
     <div class="insp-what">
       <p class="eyebrow reveal">What it does</p>
       <div class="ifeat">
-        <article class="reveal"><span>01</span><h3>Trial and reward</h3><p>Robots try, get scored and improve with every attempt.</p></article>
-        <article class="reveal"><span>02</span><h3>Real physics</h3><p>Contact, weight and balance come from the physics engine.</p></article>
-        <article class="reveal"><span>03</span><h3>Safe to fail</h3><p>Practise every mistake in simulation, not on hardware.</p></article>
-        <article class="reveal"><span>04</span><h3>Many robots</h3><p>Humanoid and legged robots share the same warehouse.</p></article>
-        <article class="reveal"><span>05</span><h3>Sensors in the loop</h3><p>Simulated sensors give the robot its perception layer.</p></article>
-        <article class="reveal"><span>06</span><h3>ROS 2 bridge</h3><p>Behaviour connects to robot software before real hardware.</p></article>
+        <article class="reveal"><span>01</span><h3>Reward</h3><p>The robot gets a score for each attempt and improves.</p></article>
+        <article class="reveal"><span>02</span><h3>Physics</h3><p>Contact, weight and balance come from the physics engine.</p></article>
+        <article class="reveal"><span>03</span><h3>Failure in simulation</h3><p>Mistakes happen in the simulation, not on hardware.</p></article>
+        <article class="reveal"><span>04</span><h3>Several robots</h3><p>Humanoid and legged robots share one warehouse.</p></article>
+        <article class="reveal"><span>05</span><h3>Sensors</h3><p>Simulated sensors provide the robot's perception.</p></article>
+        <article class="reveal"><span>06</span><h3>ROS 2</h3><p>The bridge connects behaviour to robot software.</p></article>
       </div>
     </div>
 
@@ -357,7 +358,7 @@ footer a:hover{color:#fff}
       </div>
       <div class="next reveal">
         <p class="eyebrow">What's next</p>
-        <p>Using human demonstrations captured through XR teleoperation to help robots learn faster.</p>
+        <p>Using human demonstrations from XR teleoperation to help robots learn.</p>
       </div>
     </div>
   </div>
@@ -366,8 +367,8 @@ footer a:hover{color:#fff}
 <section class="pad flow" id="flow">
   <div class="wrap">
     <div class="intro">
-      <div class="reveal"><p class="eyebrow">How it works</p><h2 class="big">Simulate. Learn. <span class="silver">Deploy.</span></h2></div>
-      <p class="lead reveal">The robot learns inside the Unreal Engine simulation, then the ROS 2 bridge links that behaviour to robot software, so it is trained and tested before it ever touches a real warehouse.</p>
+      <div class="reveal"><p class="eyebrow">How it works</p><h2 class="big">Simulation to <span class="silver">robot software.</span></h2></div>
+      <p class="lead reveal">The robot learns inside the Unreal Engine simulation. The ROS 2 bridge connects that behaviour to robot software, so it is trained and tested before it goes near a real warehouse.</p>
     </div>
     <div class="flowgrid reveal">
       <div class="fnode">
@@ -383,7 +384,7 @@ footer a:hover{color:#fff}
       </svg>
       <div class="fnode">
         <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 104h60M50 104V76l-14-22 22-14 18 10"/><path d="M76 50l16-6 10 8-8 10-10-4"/><path d="M96 56l8 14M90 62l4 14"/><circle cx="50" cy="76" r="4"/><circle cx="36" cy="54" r="4"/></svg>
-        <b>Robot</b><span>Learned behaviour through ROS 2</span>
+        <b>Robot</b><span>Behaviour through ROS 2</span>
       </div>
     </div>
   </div>
@@ -392,11 +393,11 @@ footer a:hover{color:#fff}
 <section class="pad" id="reel">
   <div class="wrap">
     <div class="intro">
-      <div class="reveal"><p class="eyebrow">In action</p><h2 class="big">Built and <span class="silver">running.</span></h2></div>
-      <p class="lead reveal">Footage from the RoboGym warehouse, reinforcement learning and dexterous teleoperation work. Hover to bring it to full colour.</p>
+      <div class="reveal"><p class="eyebrow">Footage</p><h2 class="big">Running in <span class="silver">simulation.</span></div>
+      <p class="lead reveal">Footage from the RoboGym warehouse, reinforcement learning and dexterous teleoperation. Hover for full colour.</p>
     </div>
     <div class="reel">
-      <figure class="tile reveal"><video muted loop playsinline preload="none" poster="../assets/poster/rb/robogym.jpg" data-src="../assets/video/robogym.mp4"></video><b>RoboGym warehouse</b></figure>
+      <figure class="tile reveal"><video muted loop playsinline preload="none" poster="../assets/poster/rb/robogym.jpg" data-src="../assets/video/rb/robogym-clean.mp4"></video><b>RoboGym warehouse</b></figure>
       <figure class="tile reveal"><video muted loop playsinline preload="none" poster="../assets/poster/rb/boxpick.jpg" data-src="../assets/video/xrh/teleop.mp4?v=2"></video><b>Reinforcement learning</b></figure>
       <figure class="tile reveal"><video muted loop playsinline preload="none" poster="../assets/poster/rb/dexterous.jpg" data-src="../assets/video/xrh/dexterous.mp4"></video><b>Dexterous teleoperation</b></figure>
     </div>
@@ -407,7 +408,7 @@ footer a:hover{color:#fff}
   <div class="bg"></div><div class="shade"></div>
   <div class="wrap"><div class="in reveal">
     <p class="eyebrow">Potential applications</p>
-    <h2 class="big" style="margin-top:14px">Where robots <span class="silver">learn.</span></h2>
+    <h2 class="big" style="margin-top:14px">Where it <span class="silver">applies.</span></h2>
     <ul class="applist">
       <li><i></i>Warehouse automation</li>
       <li><i></i>Robot training in simulation</li>
@@ -422,8 +423,8 @@ footer a:hover{color:#fff}
   <div class="bgimg"></div><div class="shade"></div>
   <div class="wrap"><div class="in">
     <p class="eyebrow">Robotics &amp; Physical AI</p>
-    <h2 class="big reveal">Tell me the task. <span class="silver">We will train the robot.</span></h2>
-    <p class="lead">Describe the robot, the task and the environment, and I will show you how it could learn in simulation and connect to your software.</p>
+    <h2 class="big reveal">Have a robot task? <span class="silver">Tell me about it.</span></h2>
+    <p class="lead">Describe the robot, the task and the environment. I will show how it could be trained in simulation and connected to your software.</p>
     <div class="cta-row">
       <a class="btn primary" href="https://calendly.com/xrdynamics/30min" target="_blank" rel="noopener">Discuss Your Application</a>
       <button class="btn" type="button" id="demoBtn2">&#9654;&nbsp; Watch the Demo</button>
@@ -459,7 +460,7 @@ footer a:hover{color:#fff}
   document.querySelectorAll('.tile video,.ivid video').forEach(function(v){vio.observe(v)});
   // demo modal
   var dm=document.getElementById('dm'),dmv=document.getElementById('dmv');
-  function open(){dm.classList.add('open');dmv.src='../assets/video/robogym.mp4';var p=dmv.play();if(p&&p.catch)p.catch(function(){});document.body.style.overflow='hidden'}
+  function open(){dm.classList.add('open');dmv.src='../assets/video/rb/robogym-clean.mp4';var p=dmv.play();if(p&&p.catch)p.catch(function(){});document.body.style.overflow='hidden'}
   function close(){dm.classList.remove('open');dmv.pause();dmv.removeAttribute('src');dmv.load();document.body.style.overflow=''}
   ['demoBtn','demoBtn2'].forEach(function(id){document.getElementById(id).addEventListener('click',open)});
   dm.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',close)});
