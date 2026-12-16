@@ -69,8 +69,8 @@ const CATEGORIES = [
         videos: [{ mp4: "assets/video/robogym.mp4", poster: "assets/poster/robogym.jpg", label: "RoboGym" }],
         description: "Physical AI robots in a simulated warehouse, connected to ROS 2 through a bridge to Unreal Engine.",
         explain: "Humanoid and legged robots work in a physics-based warehouse built in Unreal Engine: picking, carrying and placing boxes. A ROS 2 bridge connects the simulation to robot software, so behaviors can be trained and tested in simulation before they reach real hardware.",
-        tech: ["Unreal Engine 5", "ROS 2", "Bridge", "Humanoid Robots", "Python"],
-        badge: true, link: null
+        tech: ["Unreal Engine 5", "Reinforcement Learning", "ROS 2", "Humanoid Robots", "Python"],
+        badge: true, link: "robotics/", linkLabel: "Open Robotics page"
       },
       {
         id: "physical-ai",
@@ -97,7 +97,7 @@ const CATEGORIES = [
         description: "XR-controlled robotics: an operator drives a real humanoid robot through a headset for warehouse operation.",
         explain: "Teleoperation dynamics of real humanoid robots: head and hand motion from Meta Quest 2 and Meta Quest 3 is mapped to the robot's body and arms, so one operator can handle warehouse tasks such as picking, carrying and placing. Experiments cover control response, latency and stability on the real machine.",
         tech: ["Meta Quest 2 / 3", "Humanoid Robots", "Warehouse Automation", "ROS 2", "Python"],
-        link: null
+        link: "robotics/", linkLabel: "Open Robotics page"
       },
       {
         id: "dexterous-teleoperation",
@@ -110,7 +110,7 @@ const CATEGORIES = [
         description: "Hand-level XR teleoperation: the operator's hands drive a robot for precise manipulation.",
         explain: "Hand and finger motion from Meta Quest 2 and Meta Quest 3 is mapped to the robot's arms and hands, so one operator can handle fine manipulation tasks such as picking, carrying and placing on the real machine.",
         tech: ["Meta Quest 2 / 3", "Hand Tracking", "Humanoid Robots", "ROS 2", "Python"],
-        link: null
+        link: "robotics/", linkLabel: "Open Robotics page"
       }
     ]
   },
