@@ -12,7 +12,7 @@
 :root{--bg:#050608;--text:#f3f5f7;--body:#b7bdc4;--muted:#7c838b;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);--acc:#5cc8ff;--blue:#6aa8e0;--glow:rgba(106,168,224,.35);--silver:linear-gradient(100deg,#fff 0%,#d9dee3 45%,#8e969e 100%);--pad:clamp(20px,4vw,56px);--hh:64px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}body{background:transparent}
-.bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.5;filter:saturate(.85)}.bgs{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(5,6,8,.94) 0%,rgba(5,6,8,.68) 55%,rgba(5,6,8,.9) 100%)}
+.bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center;z-index:-2;opacity:.95}.bgs{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(5,6,8,.9) 0%,rgba(5,6,8,.72) 38%,rgba(5,6,8,.1) 72%,rgba(5,6,8,0) 100%)}
 body{color:var(--body);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 video,img{display:block;max-width:100%}
@@ -70,8 +70,8 @@ kbd{font-family:inherit;font-size:12px;padding:1px 7px;border:1px solid var(--li
 
 .gt{background:linear-gradient(90deg,#34d399,#38a8ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 nav a.cur{color:#fff}
-.hero{min-height:100svh;padding:calc(var(--hh) + 28px) var(--pad) 70px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1440px;margin:0 auto}
-.hero h1{font-size:clamp(36px,4.4vw,66px);line-height:.98}
+.hero{min-height:100svh;padding:calc(var(--hh) + 28px) var(--pad) 70px;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1440px;margin:0 auto}
+.hero .txt{max-width:760px}.hero h1{font-size:clamp(38px,5.4vw,84px);line-height:.98}
 .hero .vid{box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 60px rgba(56,168,255,.12)}
 .btn.fab{border-color:rgba(92,200,255,.45)}
 .scroll{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
@@ -100,7 +100,7 @@ nav a.cur{color:#fff}
 .sect{max-width:1100px;margin:0 auto;padding:clamp(48px,7vw,90px) var(--pad) 0;text-align:center}
 .sect h2{font-size:clamp(24px,3vw,36px);font-weight:600;letter-spacing:-.02em;color:var(--text);margin:10px 0 8px}
 .howwrap{max-width:640px;margin:22px auto 0;text-align:left}.howwrap .deck{margin-top:0}
-@media(max-width:1000px){.hero,.prod{grid-template-columns:1fr}.hero .vid{order:-1}.prod.rev .pm{order:0}.scroll{display:none}.stats{grid-template-columns:1fr 1fr}.hero{padding-bottom:40px}}
+@media(max-width:1000px){.bgs{background:rgba(5,6,8,.6)}.hero,.prod{grid-template-columns:1fr}.prod.rev .pm{order:0}.scroll{display:none}.stats{grid-template-columns:1fr 1fr}.hero{padding-bottom:40px}}
 @media(max-width:700px){nav a:nth-child(-n+4){display:none}}
 </style>
 </head>
@@ -124,7 +124,6 @@ nav a.cur{color:#fff}
     </div>
     <p class="sub">Request the XR-Pilot sample and I will email you the link. Windows 10/11 · Meta Quest 2/3 or SteamVR</p>
   </div>
-  <div class="vid "><video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/pilot/fab-flight.jpg" src="../assets/video/pilot/fab-flight.mp4"></video></div>
   <a class="scroll" href="#xr-pilot">Explore &darr;</a>
 </section>
 
@@ -153,7 +152,7 @@ nav a.cur{color:#fff}
   </div>
   <div class="pm">
     <div class="vid "><video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/pilot/reel.jpg" src="../assets/video/pilot/reel.mp4?v=2"></video><span class="cap">Scenes from the desktop interface</span></div>
-    <div class="vid s"><video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/pilot/hands.jpg" src="../assets/video/pilot/hands.mp4?v=2"></video><span class="cap">Hands on the cockpit</span></div>
+    <div class="vid s"><video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/pilot/hands.jpg" src="../assets/video/pilot/hands-flight.mp4"></video><span class="cap">Hands on the cockpit, then in flight</span></div>
   </div>
 </div></section>
 
