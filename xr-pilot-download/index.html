@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XR-Pilot · Download the VR jet sample · XR Dynamics Lab</title>
-<meta name="description" content="Download the XR-Pilot sample (Unreal Engine 5 VR jet cockpit) or get the full project on Fab, with the key steps to run it on desktop and in VR.">
+<title>XR-Pilot and Flight Dynamics · Unreal Engine 5 jet flight projects · XR Dynamics Lab</title>
+<meta name="description" content="XR-Pilot (VR jet cockpit) and Flight Dynamics (playable jet with takeoff and landing): two physics-based Unreal Engine 5 flight projects on Fab. Request the XR-Pilot sample.">
 <link rel="icon" href="../assets/xr-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050608;--text:#f3f5f7;--body:#b7bdc4;--muted:#7c838b;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);--red:#e5484d;--blue:#6aa8e0;--glow:rgba(106,168,224,.35);--silver:linear-gradient(100deg,#fff 0%,#d9dee3 45%,#8e969e 100%);--pad:clamp(20px,4vw,56px);--hh:64px}
+:root{--bg:#050608;--text:#f3f5f7;--body:#b7bdc4;--muted:#7c838b;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);--acc:#5cc8ff;--blue:#6aa8e0;--glow:rgba(106,168,224,.35);--silver:linear-gradient(100deg,#fff 0%,#d9dee3 45%,#8e969e 100%);--pad:clamp(20px,4vw,56px);--hh:64px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}body{background:transparent}
 .bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.5;filter:saturate(.85)}.bgs{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(5,6,8,.94) 0%,rgba(5,6,8,.68) 55%,rgba(5,6,8,.9) 100%)}
@@ -23,13 +23,10 @@ header{position:fixed;inset:0 0 auto 0;height:var(--hh);z-index:50;display:flex;
 nav{display:flex;align-items:center;gap:22px}
 nav a{font-size:13.5px;color:#aeb4ba;transition:color .2s}
 nav a:hover{color:#fff}
-@media(max-width:700px){nav a:nth-child(-n+2){display:none}.brand span{display:none}}
+@media(max-width:700px){.brand span{display:none}}
 
-main{min-height:100svh;padding:calc(var(--hh) + 28px) var(--pad) 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1440px;margin:0 auto}
-@media(min-width:1240px){main{height:100svh;min-height:560px}}
-@media(max-width:1239px){main{grid-template-columns:1fr;gap:28px}.vid{order:-1}}
 
-.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--red);font-weight:500}
+.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--acc);font-weight:500}
 h1{font-size:clamp(40px,5.2vw,72px);line-height:1;font-weight:700;letter-spacing:-.035em;margin:12px 0 14px;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .lead{font-size:clamp(15px,1.3vw,17px);color:var(--body);max-width:46ch}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -45,11 +42,11 @@ h1{font-size:clamp(40px,5.2vw,72px);line-height:1;font-weight:700;letter-spacing
 .sl{position:absolute;inset:0;padding:22px 24px 8px;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .35s,transform .35s,visibility .35s}
 .sl.on{opacity:1;visibility:visible;transform:none}
 .sl.out{transform:translateX(-18px)}
-.sl .n{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--red);font-weight:500}
+.sl .n{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);font-weight:500}
 .sl h2{font-size:21px;font-weight:600;letter-spacing:-.01em;color:var(--text);margin:6px 0 10px}
 .sl ul{list-style:none}
 .sl li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.5;color:#c9cfd5;margin:5px 0}
-.sl li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.sl li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--acc)}
 .sl b{font-weight:500;color:var(--text)}
 kbd{font-family:inherit;font-size:12px;padding:1px 7px;border:1px solid var(--line2);border-radius:5px;background:rgba(255,255,255,.06);color:var(--text)}
 .sl table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}
@@ -59,7 +56,7 @@ kbd{font-family:inherit;font-size:12px;padding:1px 7px;border:1px solid var(--li
 .bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 12px 24px;border-top:1px solid var(--line)}
 .dots{display:flex;gap:8px}
 .dots button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.22);cursor:pointer;padding:0;transition:background .2s,transform .2s}
-.dots button.on{background:var(--red);transform:scale(1.25)}
+.dots button.on{background:var(--acc);transform:scale(1.25)}
 .arrows{display:flex;gap:8px}
 .arrows button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--text);font-size:16px;cursor:pointer;font-family:inherit;transition:border-color .2s,box-shadow .2s}
 .arrows button:hover{border-color:var(--blue);box-shadow:0 0 16px var(--glow)}
@@ -68,52 +65,121 @@ kbd{font-family:inherit;font-size:12px;padding:1px 7px;border:1px solid var(--li
 .vid{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .vid video{width:100%;height:100%;object-fit:cover}
 .cap{position:absolute;left:14px;bottom:12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.75);text-shadow:0 1px 8px #000}
-.more{max-width:1100px;margin:0 auto;padding:clamp(40px,6vw,80px) var(--pad) 60px;text-align:center}
-.more h2{font-size:clamp(24px,3vw,36px);font-weight:600;letter-spacing:-.02em;color:var(--text);margin:10px 0 8px}
-.more p.l{max-width:52ch;margin:0 auto 26px;font-size:15.5px;color:var(--body)}
-.more .vid{aspect-ratio:16/9;text-align:left}
-.more .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.more .vid{margin-top:0}.more>.vid{margin-bottom:14px}@media(max-width:700px){.more .two{grid-template-columns:1fr}}
-.vid.poster{background:#04070d}.vid.poster img{width:100%;height:100%;object-fit:cover}
-.howwrap{max-width:640px;margin:22px auto 0;text-align:left}.howwrap .deck{margin-top:0}
-.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);transition:color .2s}
-.hint:hover{color:var(--text)}
-@media(max-width:1239px){.hint{display:none}}
 @media(max-width:1239px){.track{height:250px}}
 @media(max-width:480px){.track{height:300px}}
+
+.gt{background:linear-gradient(90deg,#34d399,#38a8ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+nav a.cur{color:#fff}
+.hero{min-height:100svh;padding:calc(var(--hh) + 28px) var(--pad) 70px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1440px;margin:0 auto}
+.hero h1{font-size:clamp(36px,4.4vw,66px);line-height:.98}
+.hero .vid{box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 60px rgba(56,168,255,.12)}
+.btn.fab{border-color:rgba(92,200,255,.45)}
+.scroll{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.scroll:hover{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;max-width:1240px;margin:0 auto;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stats div{background:rgba(8,10,14,.82);padding:26px 22px;text-align:center}
+.stats b{display:block;font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.02em;background:linear-gradient(90deg,#34d399,#38a8ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.stats span{font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+.wrap{padding:clamp(48px,7vw,100px) var(--pad) 0}
+.prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,60px);align-items:center;max-width:1240px;margin:0 auto}
+.prod.rev .pm{order:-1}
+.prod h2{font-size:clamp(30px,3.6vw,50px);line-height:1.04;font-weight:700;letter-spacing:-.03em;margin:12px 0 6px;color:var(--text)}
+.prod .tag{font-size:13px;color:var(--muted);margin-bottom:14px}
+.prod p.d{font-size:15.5px;color:var(--body);max-width:52ch;margin-bottom:14px}
+.ft{list-style:none;margin:6px 0 4px}
+.ft li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.5;color:#c9cfd5;margin:7px 0}
+.ft li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#34d399,#38a8ff)}
+.ft b{font-weight:500;color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chips span{font-size:12px;padding:6px 12px;border:1px solid var(--line2);border-radius:999px;color:#c9cfd5;background:rgba(255,255,255,.04)}
+.pm{display:grid;gap:14px}
+.pm .vid.s{aspect-ratio:16/9}.pm .vid.w{aspect-ratio:1920/716}
+.cta{max-width:900px;margin:0 auto;text-align:center;padding:clamp(60px,8vw,110px) var(--pad) 90px}
+.cta h2{font-size:clamp(30px,4vw,54px);font-weight:700;letter-spacing:-.03em;color:var(--text);margin-bottom:12px}
+.cta .btns{justify-content:center}
+.sect{max-width:1100px;margin:0 auto;padding:clamp(48px,7vw,90px) var(--pad) 0;text-align:center}
+.sect h2{font-size:clamp(24px,3vw,36px);font-weight:600;letter-spacing:-.02em;color:var(--text);margin:10px 0 8px}
+.howwrap{max-width:640px;margin:22px auto 0;text-align:left}.howwrap .deck{margin-top:0}
+@media(max-width:1000px){.hero,.prod{grid-template-columns:1fr}.hero .vid{order:-1}.prod.rev .pm{order:0}.scroll{display:none}.stats{grid-template-columns:1fr 1fr}.hero{padding-bottom:40px}}
+@media(max-width:700px){nav a:nth-child(-n+4){display:none}}
 </style>
 </head>
 <body>
 <header>
   <a class="brand" href="../" aria-label="XR Dynamics Lab"><img src="../assets/xr-mark.png" alt="" width="64" height="34"><span>XR-Pilot</span></a>
-  <nav><a href="../">Home</a><a href="../xr-flight/">XR-Flight</a><a href="../xr-projects/">XR-Projects</a></nav>
+  <nav><a href="../">Home</a><a href="#xr-pilot">XR-Pilot</a><a href="#flight-dynamics">Flight Dynamics</a><a href="#howto">How to run</a><a href="../xr-projects/">XR-Projects</a></nav>
 </header>
 
 <video class="bgv" autoplay muted loop playsinline preload="auto" poster="../assets/poster/home/pilot-sim.jpg" src="../assets/video/home/pilot-sim.mp4"></video><div class="bgs"></div>
-<main>
+
+<section class="hero">
   <div class="txt">
-    <p class="eyebrow">VR project · Unreal Engine 5</p>
-    <h1>XR-Pilot</h1>
-    <p class="lead">Sit in the cockpit of a jet on the runway and fly with your own hands. Try the sample, or get the full project on Fab.</p>
+    <p class="eyebrow">Unreal Engine 5 · On Fab</p>
+    <h1>XR-Pilot<br><span class="gt">&amp; Flight Dynamics.</span></h1>
+    <p class="lead">Two physics-based jet projects. Fly a fighter from the cockpit with your own hands in VR, or drop a playable jet with takeoff and landing straight into your game.</p>
     <div class="btns">
-      <a class="btn primary" id="dl" href="mailto:surjit.saikia@outlook.com?subject=Download%20request%3A%20XR-Pilot%20sample" data-request="XR-Pilot sample">Request the sample &darr;</a>
-      <a class="btn" href="https://www.fab.com/listings/ada75ae8-428f-4019-a48c-75e329cd2d86" target="_blank" rel="noopener">Full project on Fab &nearr;</a>
+      <a class="btn primary" href="mailto:surjit.saikia@outlook.com?subject=Download%20request%3A%20XR-Pilot%20sample" data-request="XR-Pilot sample">Request the XR-Pilot sample &darr;</a>
+      <a class="btn fab" href="https://www.fab.com/listings/ada75ae8-428f-4019-a48c-75e329cd2d86" target="_blank" rel="noopener">XR-Pilot on Fab &nearr;</a>
+      <a class="btn fab" href="https://www.fab.com/listings/ab848d4b-a42d-4d9b-9f28-c72ceada449b" target="_blank" rel="noopener">Flight Dynamics on Fab &nearr;</a>
     </div>
-    <p class="sub">Request the sample and I will email you the link. Windows 10/11 · Meta Quest 2/3 or SteamVR</p>
-
+    <p class="sub">Request the XR-Pilot sample and I will email you the link. Windows 10/11 · Meta Quest 2/3 or SteamVR</p>
   </div>
-
-  <div class="vid"><video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/pilot/reel.jpg" src="../assets/video/pilot/reel.mp4?v=2"></video><span class="cap">Scenes from the XR-Pilot desktop interface</span></div>
-</main>
-<a class="hint" href="#action" style="position:absolute;top:calc(100svh - 38px)">See it in action &darr;</a>
-
-<section class="more" id="action">
-  <p class="eyebrow">See it in action</p>
-  <h2>Hands on the cockpit</h2>
-  <p class="l">Reach out and use the controls with your own hands.</p>
-  <div class="vid"><video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/pilot/hands.jpg" src="../assets/video/pilot/hands.mp4?v=2"></video><span class="cap">Hands on the cockpit</span></div>
+  <div class="vid "><video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/pilot/fab-flight.jpg" src="../assets/video/pilot/fab-flight.mp4"></video></div>
+  <a class="scroll" href="#xr-pilot">Explore &darr;</a>
 </section>
 
-<section class="more" id="howto">
+<div class="wrap"><div class="stats">
+  <div><b>6-DOF</b><span>C++ flight model</span></div>
+  <div><b>100+</b><span>working cockpit controls</span></div>
+  <div><b>3</b><span>cameras: chase, cockpit, orbit</span></div>
+  <div><b>VR + flat</b><span>hands, gamepad, keyboard</span></div>
+</div></div>
+
+<section class="wrap" id="xr-pilot"><div class="prod">
+  <div class="pt">
+    <p class="eyebrow">Project 01 · VR cockpit</p>
+    <h2>XR-Pilot</h2>
+    <p class="tag">VR Jet Flight Simulator · Unreal Engine 5 · C++</p>
+    <p class="d">A physics-based VR fighter-jet cockpit where you fly with tracked hands or controllers. Use it as a ready pawn, subclass it in Blueprint, or add its flight component to your own aircraft.</p>
+    <ul class="ft">
+      <li><b>Six-degree-of-freedom flight model</b> with fly-by-wire control laws moving stabilators, rudders, flaperons and leading-edge flaps</li>
+      <li><b>Interactive cockpit:</b> touch-screen MFDs, side stick, throttle quadrant and over 100 working switches, dials and toggles</li>
+      <li><b>Afterburning engine</b> with engine-out behaviour, and sprung retractable landing gear</li>
+      <li><b>Live HUD</b> and avionics symbology driven by the flight model</li>
+      <li><b>Seated VR</b> on the engine's VR Template pawn, with keyboard and gamepad fallback</li>
+      <li><b>No asset import:</b> airframe and cockpit are generated procedurally, and you can add your own SM_Jet_* meshes for a custom skin</li>
+    </ul>
+    <div class="btns"><a class="btn primary" href="mailto:surjit.saikia@outlook.com?subject=Download%20request%3A%20XR-Pilot%20sample" data-request="XR-Pilot sample">Request the XR-Pilot sample &darr;</a><a class="btn fab" href="https://www.fab.com/listings/ada75ae8-428f-4019-a48c-75e329cd2d86" target="_blank" rel="noopener">View on Fab &nearr;</a></div>
+  </div>
+  <div class="pm">
+    <div class="vid "><video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/pilot/reel.jpg" src="../assets/video/pilot/reel.mp4?v=2"></video><span class="cap">Scenes from the desktop interface</span></div>
+    <div class="vid s"><video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/pilot/hands.jpg" src="../assets/video/pilot/hands.mp4?v=2"></video><span class="cap">Hands on the cockpit</span></div>
+  </div>
+</div></section>
+
+<section class="wrap" id="flight-dynamics"><div class="prod rev">
+  <div class="pt">
+    <p class="eyebrow">Project 02 · Playable jet</p>
+    <h2>Flight Dynamics</h2>
+    <p class="tag">Playable Jet with Takeoff &amp; Landing · Unreal Engine 5 · Physics plugin</p>
+    <p class="d">A physics-driven jet fighter plugin that works immediately. The jet, textures, a runway demo map, HUD and a preset game mode are included, with nothing to import or script.</p>
+    <ul class="ft">
+      <li><b>Stealth fighter</b> with moving flaperons, stabilators, twin rudders and leading-edge flaps, plus retractable gear with rolling wheels</li>
+      <li><b>C++ flight model</b> that computes lift, drag, thrust and moments on every physics step</li>
+      <li><b>Runway operations:</b> taxi, takeoff, landing, braking and nose-wheel steering</li>
+      <li><b>Three cameras</b> (chase, cockpit, free orbit), a flight HUD and on-screen force-vector debugging</li>
+      <li><b>One shared input</b> for keyboard, gamepad, Blueprint or AI control</li>
+    </ul>
+    <div class="chips"><span>Speed</span><span>Mach</span><span>Altitude</span><span>Angle of attack</span><span>G-load</span><span>Heading</span><span>Stall state</span></div>
+    <p class="sub" style="margin-bottom:6px">Blueprint telemetry, ready to read.</p>
+    <div class="btns"><a class="btn primary" href="https://www.fab.com/listings/ab848d4b-a42d-4d9b-9f28-c72ceada449b" target="_blank" rel="noopener">Get Flight Dynamics on Fab &nearr;</a></div>
+  </div>
+  <div class="pm">
+    <div class="vid w "><video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/pilot/combat.jpg" src="../assets/video/pilot/combat.mp4"></video><span class="cap">Battle combat simulation</span></div>
+  </div>
+</div></section>
+
+<section class="sect" id="howto">
   <p class="eyebrow">Full instructions</p>
   <h2>How to run XR-Pilot</h2>
   <div class="howwrap">
@@ -151,6 +217,14 @@ kbd{font-family:inherit;font-size:12px;padding:1px 7px;border:1px solid var(--li
       </div>
     </div>
   </div>
+</section>
+
+
+<section class="cta">
+  <p class="eyebrow">Take it for a flight</p>
+  <h2>Try the sample, or get the <span class="gt">full projects.</span></h2>
+  <p class="lead" style="margin:0 auto">The XR-Pilot sample is free to request. Both full projects are on Fab.</p>
+  <div class="btns"><a class="btn primary" href="mailto:surjit.saikia@outlook.com?subject=Download%20request%3A%20XR-Pilot%20sample" data-request="XR-Pilot sample">Request the XR-Pilot sample &darr;</a><a class="btn fab" href="https://www.fab.com/listings/ada75ae8-428f-4019-a48c-75e329cd2d86" target="_blank" rel="noopener">XR-Pilot on Fab &nearr;</a><a class="btn fab" href="https://www.fab.com/listings/ab848d4b-a42d-4d9b-9f28-c72ceada449b" target="_blank" rel="noopener">Flight Dynamics on Fab &nearr;</a></div>
 </section>
 
 <script>
