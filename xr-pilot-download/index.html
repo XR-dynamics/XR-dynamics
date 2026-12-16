@@ -11,8 +11,7 @@
 <style>
 :root{--bg:#050608;--text:#f3f5f7;--body:#b7bdc4;--muted:#7c838b;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);--red:#e5484d;--blue:#6aa8e0;--glow:rgba(106,168,224,.35);--silver:linear-gradient(100deg,#fff 0%,#d9dee3 45%,#8e969e 100%);--pad:clamp(20px,4vw,56px);--hh:64px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg)}body{background:transparent}
-.bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.5;filter:saturate(.85)}.bgs{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(5,6,8,.94) 0%,rgba(5,6,8,.68) 55%,rgba(5,6,8,.9) 100%)}
+html,body{background:var(--bg)}
 body{color:var(--body);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 video,img{display:block;max-width:100%}
@@ -72,6 +71,9 @@ kbd{font-family:inherit;font-size:12px;padding:1px 7px;border:1px solid var(--li
 .more h2{font-size:clamp(24px,3vw,36px);font-weight:600;letter-spacing:-.02em;color:var(--text);margin:10px 0 8px}
 .more p.l{max-width:52ch;margin:0 auto 26px;font-size:15.5px;color:var(--body)}
 .more .vid{aspect-ratio:16/9;text-align:left}
+.more .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.more .vid{margin-top:0}.more>.vid{margin-bottom:14px}@media(max-width:700px){.more .two{grid-template-columns:1fr}}
+.vid.poster{background:#04070d}.vid.poster img{width:100%;height:100%;object-fit:cover}
+.howwrap{max-width:640px;margin:22px auto 0;text-align:left}.howwrap .deck{margin-top:0}
 .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);transition:color .2s}
 .hint:hover{color:var(--text)}
 @media(max-width:1239px){.hint{display:none}}
@@ -80,7 +82,6 @@ kbd{font-family:inherit;font-size:12px;padding:1px 7px;border:1px solid var(--li
 </style>
 </head>
 <body>
-<video class="bgv" autoplay muted loop playsinline preload="metadata" aria-hidden="true" poster="../assets/poster/home/pilot-sim.jpg" src="../assets/video/home/pilot-sim.mp4"></video><div class="bgs" aria-hidden="true"></div>
 <header>
   <a class="brand" href="../" aria-label="XR Dynamics Lab"><img src="../assets/xr-mark.png" alt="" width="64" height="34"><span>XR-Pilot</span></a>
   <nav><a href="../">Home</a><a href="../xr-flight/">XR-Flight</a><a href="../xr-projects/">XR-Projects</a></nav>
@@ -97,6 +98,27 @@ kbd{font-family:inherit;font-size:12px;padding:1px 7px;border:1px solid var(--li
     </div>
     <p class="sub">Request the sample and I will email you the link. Windows 10/11 · Meta Quest 2/3 or SteamVR</p>
 
+  </div>
+
+  <div class="vid poster"><img src="../assets/poster/pilot/instructions.jpg" alt="XR-Pilot sample: request the sample, click the executable, click the VR button" width="1920" height="1080"></div>
+</main>
+<a class="hint" href="#action" style="position:absolute;top:calc(100svh - 38px)">See it in action &darr;</a>
+
+<section class="more" id="action">
+  <p class="eyebrow">See it in action</p>
+  <h2>Fly it from the cockpit</h2>
+  <p class="l">A jet on the runway, a VR pilot seat and a physics-based flight model.</p>
+  <div class="vid"><video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/home/pilot-sim.jpg" src="../assets/video/home/pilot-sim.mp4"></video></div>
+  <div class="two">
+    <div class="vid"><video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/pilot/reel.jpg" src="../assets/video/pilot/reel.mp4?v=2"></video><span class="cap">Scenes from the desktop interface</span></div>
+    <div class="vid"><video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/pilot/hands.jpg" src="../assets/video/pilot/hands.mp4?v=2"></video><span class="cap">Hands on the cockpit</span></div>
+  </div>
+</section>
+
+<section class="more" id="howto">
+  <p class="eyebrow">Full instructions</p>
+  <h2>How to run XR-Pilot</h2>
+  <div class="howwrap">
     <div class="deck" id="deck" aria-label="How to run XR-Pilot">
       <div class="track">
         <section class="sl on"><p class="n">1 / 6 · Start</p><h2>Run the game</h2><ul>
@@ -131,19 +153,6 @@ kbd{font-family:inherit;font-size:12px;padding:1px 7px;border:1px solid var(--li
       </div>
     </div>
   </div>
-
-  <div class="vid">
-    <video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/pilot/reel.jpg" src="../assets/video/pilot/reel.mp4?v=2"></video>
-    <span class="cap">Scenes from the XR-Pilot desktop interface</span>
-  </div>
-</main>
-<a class="hint" href="#hands" style="position:absolute;top:calc(100svh - 38px)">Cockpit in action &darr;</a>
-
-<section class="more" id="hands">
-  <p class="eyebrow">Hands on the cockpit</p>
-  <h2>Operate every control with your own hands</h2>
-  <p class="l">Grab the stick, flip the switches, push the throttle. Meta XR hand tracking in the XR-Pilot cockpit.</p>
-  <div class="vid"><video autoplay muted loop playsinline preload="metadata" poster="../assets/poster/pilot/hands.jpg" src="../assets/video/pilot/hands.mp4?v=2"></video></div>
 </section>
 
 <script>
