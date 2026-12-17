@@ -48,8 +48,8 @@ h2{font-size:clamp(26px,3.2vw,40px);font-weight:600;letter-spacing:-.025em;color
 .card:hover{border-color:rgba(106,168,224,.45);box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 40px rgba(56,168,255,.08);transform:translateY(-2px)}
 .card:target{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 0 50px rgba(92,200,255,.18)}
 .thumb{aspect-ratio:16/9;background:#0a0d12;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.card:hover .thumb img{transform:scale(1.03)}
+.thumb img,.thumb video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img,.card:hover .thumb video{transform:scale(1.03)}
 .thumb.ph{display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 30% 20%,#1a2a44 0%,#0b1220 45%,#05070b 100%);color:#e8eef5;font-size:26px;font-weight:700;letter-spacing:-.02em;text-align:center;line-height:1.1}
 .body{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
 .kind{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:500}
@@ -85,35 +85,35 @@ h2{font-size:clamp(26px,3.2vw,40px);font-weight:600;letter-spacing:-.025em;color
   </div>
   <div class="grid">
     <article class="card" id="xr-pilot">
-      <div class="thumb"><img src="../assets/poster/pilot/reel.jpg" alt="XR-Pilot: F-35 on the runway with the desktop control panel" loading="lazy" width="1280" height="720"></div>
+      <div class="thumb"><video muted loop playsinline preload="none" poster="../assets/poster/pilot/reel.jpg" data-src="../assets/video/pilot/reel.mp4" aria-label="XR-Pilot: F-35 on the runway with the desktop control panel"></video></div>
       <div class="body"><p class="kind">VR project · C++</p><h3>XR-Pilot</h3>
         <p>A VR fighter-jet cockpit on a six-degree-of-freedom flight model. Fly with tracked hands or controllers, or reuse the flight component in your own aircraft.</p>
         <div class="chips"><span>Unreal Engine 5</span><span>Meta Quest 2 / 3</span><span>Hand tracking</span></div>
         <div class="acts"><a class="btn primary" href="https://www.fab.com/listings/ada75ae8-428f-4019-a48c-75e329cd2d86" target="_blank" rel="noopener">View on Fab &nearr;</a><a class="btn" href="../xr-pilot-download/">Details</a></div></div>
     </article>
     <article class="card" id="flight-dynamics">
-      <div class="thumb"><img src="../assets/picks/flight.jpg" alt="Flight Dynamics plugin cover" loading="lazy" width="960" height="540"></div>
+      <div class="thumb"><video muted loop playsinline preload="none" poster="../assets/picks/flight.jpg" data-src="../assets/tiles/flight.mp4" aria-label="Flight Dynamics plugin cover"></video></div>
       <div class="body"><p class="kind">Plugin · C++</p><h3>Flight Dynamics</h3>
         <p>A playable jet with takeoff and landing. Lift, drag and thrust are computed every physics step in Chaos, with fly-by-wire control.</p>
         <div class="chips"><span>UE 5.5 – 5.8</span><span>Chaos physics</span><span>Fly-by-wire</span></div>
         <div class="acts"><a class="btn primary" href="https://www.fab.com/listings/ab848d4b-a42d-4d9b-9f28-c72ceada449b" target="_blank" rel="noopener">View on Fab &nearr;</a><a class="btn" href="../xr-pilot-download/#flight-dynamics">Details</a></div></div>
     </article>
     <article class="card" id="vehicle-dynamics">
-      <div class="thumb"><img src="../assets/picks/vehicle.jpg" alt="Vehicle Dynamics plugin cover" loading="lazy" width="960" height="540"></div>
+      <div class="thumb"><video muted loop playsinline preload="none" poster="../assets/picks/vehicle.jpg" data-src="../assets/tiles/vehicle-dyn.mp4" aria-label="Vehicle Dynamics plugin cover"></video></div>
       <div class="body"><p class="kind">Plugin · C++</p><h3>Vehicle Dynamics</h3>
         <p>A physics-based car with suspension, tires, drivetrain and aerodynamics, plus an interactive HUD, sensors and hooks for reinforcement learning.</p>
         <div class="chips"><span>Unreal Engine 5</span><span>Chaos physics</span><span>Sensors</span></div>
         <div class="acts"><a class="btn primary" href="https://www.fab.com/listings/86e8e62b-caf1-4cb6-a589-7d7cf601143f" target="_blank" rel="noopener">View on Fab &nearr;</a></div></div>
     </article>
     <article class="card" id="sensor-simulation">
-      <div class="thumb"><img src="../assets/picks/lidar.jpg" alt="LiDAR Simulation plugin cover" loading="lazy" width="960" height="540"></div>
+      <div class="thumb"><video muted loop playsinline preload="none" poster="../assets/picks/lidar.jpg" data-src="../assets/video/home/lidar-snow.mp4" aria-label="LiDAR Simulation plugin cover"></video></div>
       <div class="body"><p class="kind">Plugin · Sensors</p><h3>LiDAR Simulation</h3>
         <p>Simulated LiDAR, radar and ground truth that react to rain, fog and snow, for testing perception before a real drive.</p>
         <div class="chips"><span>Unreal Engine 5</span><span>Point cloud</span><span>Weather</span></div>
         <div class="acts"><a class="btn primary" href="https://www.fab.com/listings/c172b7cc-627b-4665-a35b-3af1f253486c" target="_blank" rel="noopener">View on Fab &nearr;</a></div></div>
     </article>
     <article class="card" id="vr-drone-cockpit">
-      <div class="thumb"><img src="../assets/picks/drone.jpg" alt="VR-Drone Cockpit cover" loading="lazy" width="960" height="540"></div>
+      <div class="thumb"><video muted loop playsinline preload="none" poster="../assets/picks/drone.jpg" data-src="../assets/tiles/drone.mp4" aria-label="VR-Drone Cockpit cover"></video></div>
       <div class="body"><p class="kind">VR project</p><h3>VR-Drone Cockpit</h3>
         <p>A VTOL drone flown with your hands on a glass cockpit, with an attitude indicator, live telemetry and per-rotor output.</p>
         <div class="chips"><span>UE 5.8</span><span>VTOL</span><span>Telemetry HUD</span></div>
@@ -143,13 +143,13 @@ h2{font-size:clamp(26px,3.2vw,40px);font-weight:600;letter-spacing:-.025em;color
   </div>
   <div class="grid">
     <article class="card free" id="xr-pilot-sample">
-      <div class="thumb"><img src="../assets/poster/pilot/hands.jpg" alt="XR-Pilot cockpit with tracked hands" loading="lazy" width="1280" height="720"></div>
+      <div class="thumb"><video muted loop playsinline preload="none" poster="../assets/poster/pilot/hands.jpg" data-src="../assets/video/pilot/hands.mp4" aria-label="XR-Pilot cockpit with tracked hands"></video></div>
       <div class="body"><p class="kind">Free sample</p><h3>XR-Pilot sample</h3>
         <p>Fly the VR jet cockpit on Meta Quest 2/3 or SteamVR, or on the desktop with keyboard and gamepad.</p>
         <div class="acts"><a class="btn primary" href="mailto:surjit.saikia@outlook.com?subject=Download%20request%3A%20XR-Pilot%20sample" data-request="XR-Pilot sample">Request download</a><a class="btn" href="../xr-pilot-download/#howto">How to run</a></div></div>
     </article>
     <article class="card free" id="xr-drive">
-      <div class="thumb"><img src="../assets/picks/drive.jpg" alt="XR-Drive: Formula 1 car on the LED race loop" loading="lazy" width="960" height="540"></div>
+      <div class="thumb"><video muted loop playsinline preload="none" poster="../assets/picks/drive.jpg" data-src="../assets/video/xrp/drive.mp4" aria-label="XR-Drive: Formula 1 car on the LED race loop"></video></div>
       <div class="body"><p class="kind">Free sample</p><h3>XR-Drive</h3>
         <p>Race AI cars with keyboard and mouse, or press Enter VR and sit in the car with a headset.</p>
         <div class="acts"><a class="btn primary" href="mailto:surjit.saikia@outlook.com?subject=Download%20request%3A%20XR-Drive" data-request="XR-Drive">Request download</a><a class="btn" href="../xr-drive-download/">Details</a></div></div>
@@ -162,6 +162,13 @@ h2{font-size:clamp(26px,3.2vw,40px);font-weight:600;letter-spacing:-.025em;color
   <span>© XR Dynamics Lab · Virtual Dimension</span>
   <nav aria-label="Footer"><a href="../">Home</a><a href="../#contact">Contact</a><a href="https://www.linkedin.com/in/surajit-saikia-phd-55b717101/" target="_blank" rel="noopener">About me</a></nav>
 </footer>
+<script>
+(function(){var vs=document.querySelectorAll('.thumb video[data-src]');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+if(e.isIntersecting){if(!v.getAttribute('src'))v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.25});
+vs.forEach(function(v){io.observe(v)})})();
+</script>
 <script src="../assets/request-download.js"></script>
 </body>
 </html>
