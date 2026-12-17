@@ -709,3 +709,9 @@ footer{border-top:1px solid var(--line)}
 @keyframes f1dot{0%,100%{background:#ff2a0f;color:#ff2a0f}50%{background:#19e68c;color:#19e68c}}
 @media(prefers-reduced-motion:reduce){.f1btn,.f1btn .f1dot{animation:none}.f1btn{box-shadow:0 0 18px -4px rgba(255,42,15,.7)}}
 @media(max-width:760px){.hero.story .story-brand{position:static;inset:auto;margin:14px 20px 0;text-align:left}.story-actions{row-gap:10px}}
+
+/* footer links (home) */
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:22px}
+.foot-links a{font-size:13px;color:var(--muted);transition:color .2s}
+.foot-links a:hover{color:#fff}
+.allp a.fbtn{display:inline-flex}

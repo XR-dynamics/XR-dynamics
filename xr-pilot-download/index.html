@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XR-Pilot and Flight Dynamics · Unreal Engine 5 jet flight projects · XR Dynamics Lab</title>
 <meta name="description" content="XR-Pilot (VR jet cockpit) and Flight Dynamics (playable jet with takeoff and landing): two physics-based Unreal Engine 5 flight projects on Fab. Request the XR-Pilot sample.">
+<link rel="canonical" href="https://www.v-dim.com/xr-pilot-download/">
+<meta property="og:title" content="XR-Pilot and Flight Dynamics · Unreal Engine 5 jet flight projects · XR Dynamics Lab">
+<meta property="og:description" content="XR-Pilot (VR jet cockpit) and Flight Dynamics (playable jet with takeoff and landing): two physics-based Unreal Engine 5 flight projects on Fab. Request the XR-Pilot sample.">
+<meta property="og:image" content="https://www.v-dim.com/assets/hero.jpg">
+<meta property="og:url" content="https://www.v-dim.com/xr-pilot-download/">
 <link rel="icon" href="../assets/xr-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -12,7 +17,7 @@
 :root{--bg:#050608;--text:#f3f5f7;--body:#b7bdc4;--muted:#7c838b;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);--acc:#5cc8ff;--blue:#6aa8e0;--glow:rgba(106,168,224,.35);--silver:linear-gradient(100deg,#fff 0%,#d9dee3 45%,#8e969e 100%);--pad:clamp(20px,4vw,56px);--hh:64px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}body{background:transparent}
-.bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center;z-index:-2;opacity:.95}.bgs{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(5,6,8,.9) 0%,rgba(5,6,8,.72) 38%,rgba(5,6,8,.1) 72%,rgba(5,6,8,0) 100%)}
+.bgv{position:fixed;inset:0;z-index:-2;background:#050608 url(../assets/poster/pilot/cockpit-bg.jpg) center/cover no-repeat}.bgs{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(5,6,8,.9) 0%,rgba(5,6,8,.72) 38%,rgba(5,6,8,.1) 72%,rgba(5,6,8,0) 100%)}
 body{color:var(--body);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 video,img{display:block;max-width:100%}
@@ -69,7 +74,9 @@ kbd{font-family:inherit;font-size:12px;padding:1px 7px;border:1px solid var(--li
 @media(max-width:480px){.track{height:300px}}
 
 .gt{background:linear-gradient(90deg,#34d399,#38a8ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-nav a.cur{color:#fff}
+nav a.cur,nav a[aria-current]{color:#fff}
+nav a.pill{padding:8px 16px;border-radius:999px;background:#fff;color:#07090c;font-weight:500}
+nav a.pill:hover{box-shadow:0 0 26px rgba(255,255,255,.35);color:#07090c}
 .hero{min-height:100svh;padding:calc(var(--hh) + 28px) var(--pad) 70px;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1440px;margin:0 auto}
 .hero .txt{max-width:760px}.hero h1{font-size:clamp(38px,5.4vw,84px);line-height:.98}
 .hero .vid{box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 60px rgba(56,168,255,.12)}
@@ -107,10 +114,10 @@ nav a.cur{color:#fff}
 <body>
 <header>
   <a class="brand" href="../" aria-label="XR Dynamics Lab"><img src="../assets/xr-mark.png" alt="" width="64" height="34"><span>XR-Pilot</span></a>
-  <nav><a href="../">Home</a><a href="#xr-pilot">XR-Pilot</a><a href="#flight-dynamics">Flight Dynamics</a><a href="#howto">How to run</a><a href="../xr-projects/">XR-Projects</a></nav>
+  <nav><a href="../#featured">Projects</a><a href="../xr-projects/">XR</a><a href="../robotics/">Robotics</a><a href="../downloads/">Downloads</a><a href="../#contact">Contact</a><a class="pill" href="https://calendly.com/xrdynamics/30min" target="_blank" rel="noopener">Book a call</a></nav>
 </header>
 
-<video class="bgv" autoplay muted loop playsinline preload="auto" poster="../assets/poster/home/pilot-sim.jpg" src="../assets/video/pilot/hero-bg.mp4"></video><div class="bgs"></div>
+<div class="bgv" aria-hidden="true"></div><div class="bgs"></div>
 
 <section class="hero">
   <div class="txt">
@@ -219,12 +226,6 @@ nav a.cur{color:#fff}
 </section>
 
 
-<section class="cta">
-  <p class="eyebrow">Take it for a flight</p>
-  <h2>Try the sample, or get the <span class="gt">full projects.</span></h2>
-  <p class="lead" style="margin:0 auto">The XR-Pilot sample is free to request. Both full projects are on Fab.</p>
-  <div class="btns"><a class="btn primary" href="mailto:surjit.saikia@outlook.com?subject=Download%20request%3A%20XR-Pilot%20sample" data-request="XR-Pilot sample">Request the XR-Pilot sample &darr;</a><a class="btn fab" href="https://www.fab.com/listings/ada75ae8-428f-4019-a48c-75e329cd2d86" target="_blank" rel="noopener">XR-Pilot on Fab &nearr;</a><a class="btn fab" href="https://www.fab.com/listings/ab848d4b-a42d-4d9b-9f28-c72ceada449b" target="_blank" rel="noopener">Flight Dynamics on Fab &nearr;</a></div>
-</section>
 
 <script>
 (function(){

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Downloads · Unreal Engine products on Fab · XR Dynamics Lab</title>
+<meta name="description" content="Every XR Dynamics Lab product shipped on the Fab marketplace, plus free XR-Pilot and XR-Drive samples to download.">
+<link rel="canonical" href="https://www.v-dim.com/downloads/">
+<meta property="og:title" content="Downloads · XR Dynamics Lab">
+<meta property="og:description" content="Unreal Engine plugins and projects shipped on Fab, plus free samples.">
+<meta property="og:image" content="https://www.v-dim.com/assets/picks/flight.jpg">
+<link rel="icon" href="../assets/xr-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050608;--text:#f3f5f7;--body:#b7bdc4;--muted:#7c838b;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);--acc:#5cc8ff;--blue:#6aa8e0;--glow:rgba(106,168,224,.35);--silver:linear-gradient(100deg,#fff 0%,#d9dee3 45%,#8e969e 100%);--pad:clamp(20px,4vw,56px);--hh:64px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-padding-top:calc(var(--hh) + 20px)}
+body{color:var(--body);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+header{position:fixed;inset:0 0 auto 0;height:var(--hh);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);background:rgba(5,6,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:32px;width:auto}
+.brand span{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--text)}
+nav{display:flex;align-items:center;gap:22px}
+nav a{font-size:13.5px;color:#aeb4ba;transition:color .2s}
+nav a:hover,nav a[aria-current]{color:#fff}
+nav a.pill{padding:8px 16px;border-radius:999px;background:#fff;color:#07090c;font-weight:500}
+@media(max-width:820px){nav a:not(.pill):not([aria-current]){display:none}.brand span{display:none}}
+
+.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--acc);font-weight:500}
+h1{font-size:clamp(40px,6vw,80px);line-height:1;font-weight:700;letter-spacing:-.035em;margin:14px 0 16px;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+h2{font-size:clamp(26px,3.2vw,40px);font-weight:600;letter-spacing:-.025em;color:var(--text);margin:10px 0 8px}
+.lead{font-size:clamp(15px,1.3vw,17px);max-width:58ch}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:500;border:1px solid var(--line2);color:var(--text);background:transparent;transition:box-shadow .25s,border-color .25s,transform .25s;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-1px);border-color:var(--blue);box-shadow:0 0 26px var(--glow)}
+.btn.primary{background:#fff;color:#07090c;border-color:#fff}
+.btn.primary:hover{box-shadow:0 0 32px rgba(255,255,255,.35)}
+
+.hero{max-width:1240px;margin:0 auto;padding:calc(var(--hh) + clamp(50px,8vw,110px)) var(--pad) clamp(30px,4vw,50px)}
+.sec{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,80px) var(--pad) 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px}
+.sec-head p{max-width:56ch}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(12,14,18,.75);transition:border-color .25s,box-shadow .25s,transform .25s;scroll-margin-top:calc(var(--hh) + 20px)}
+.card:hover{border-color:rgba(106,168,224,.45);box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 40px rgba(56,168,255,.08);transform:translateY(-2px)}
+.card:target{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 0 50px rgba(92,200,255,.18)}
+.thumb{aspect-ratio:16/9;background:#0a0d12;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.03)}
+.thumb.ph{display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 30% 20%,#1a2a44 0%,#0b1220 45%,#05070b 100%);color:#e8eef5;font-size:26px;font-weight:700;letter-spacing:-.02em;text-align:center;line-height:1.1}
+.body{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
+.kind{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.card h3{font-size:21px;font-weight:600;letter-spacing:-.01em;color:var(--text)}
+.card p{font-size:14.5px;color:var(--body)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:11.5px;padding:4px 10px;border:1px solid var(--line2);border-radius:999px;color:#c9cfd5}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.acts .btn{padding:9px 16px;font-size:13.5px}
+.free .kind{color:#6ee7b7}
+
+.foot{max-width:1240px;margin:clamp(60px,8vw,110px) auto 0;padding:34px var(--pad) 50px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
+.foot nav{gap:18px}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../" aria-label="XR Dynamics Lab home"><img src="../assets/xr-mark.png" alt="" width="64" height="34"><span>Downloads</span></a>
+  <nav><a href="../#featured">Projects</a><a href="../xr-projects/">XR</a><a href="../robotics/">Robotics</a><a href="./" aria-current="page">Downloads</a><a href="../#contact">Contact</a><a class="pill" href="https://calendly.com/xrdynamics/30min" target="_blank" rel="noopener">Book a call</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <p class="eyebrow">Unreal Engine 5 · Fab marketplace</p>
+  <h1>Downloads</h1>
+  <p class="lead">Everything I have shipped on Fab, in one place, plus two free samples you can request and try on your own PC or Quest headset.</p>
+</section>
+
+<section class="sec" id="fab" aria-labelledby="fabT">
+  <div class="sec-head">
+    <div><p class="eyebrow">Shipped on Fab</p><h2 id="fabT">Plugins and projects</h2></div>
+    <a class="btn" href="https://www.fab.com/sellers/Ritzredemption" target="_blank" rel="noopener">Full Fab profile &nearr;</a>
+  </div>
+  <div class="grid">
+    <article class="card" id="xr-pilot">
+      <div class="thumb"><img src="../assets/poster/pilot/reel.jpg" alt="XR-Pilot: F-35 on the runway with the desktop control panel" loading="lazy" width="1280" height="720"></div>
+      <div class="body"><p class="kind">VR project · C++</p><h3>XR-Pilot</h3>
+        <p>A VR fighter-jet cockpit on a six-degree-of-freedom flight model. Fly with tracked hands or controllers, or reuse the flight component in your own aircraft.</p>
+        <div class="chips"><span>Unreal Engine 5</span><span>Meta Quest 2 / 3</span><span>Hand tracking</span></div>
+        <div class="acts"><a class="btn primary" href="https://www.fab.com/listings/ada75ae8-428f-4019-a48c-75e329cd2d86" target="_blank" rel="noopener">View on Fab &nearr;</a><a class="btn" href="../xr-pilot-download/">Details</a></div></div>
+    </article>
+    <article class="card" id="flight-dynamics">
+      <div class="thumb"><img src="../assets/picks/flight.jpg" alt="Flight Dynamics plugin cover" loading="lazy" width="960" height="540"></div>
+      <div class="body"><p class="kind">Plugin · C++</p><h3>Flight Dynamics</h3>
+        <p>A playable jet with takeoff and landing. Lift, drag and thrust are computed every physics step in Chaos, with fly-by-wire control.</p>
+        <div class="chips"><span>UE 5.5 – 5.8</span><span>Chaos physics</span><span>Fly-by-wire</span></div>
+        <div class="acts"><a class="btn primary" href="https://www.fab.com/listings/ab848d4b-a42d-4d9b-9f28-c72ceada449b" target="_blank" rel="noopener">View on Fab &nearr;</a><a class="btn" href="../xr-pilot-download/#flight-dynamics">Details</a></div></div>
+    </article>
+    <article class="card" id="vehicle-dynamics">
+      <div class="thumb"><img src="../assets/picks/vehicle.jpg" alt="Vehicle Dynamics plugin cover" loading="lazy" width="960" height="540"></div>
+      <div class="body"><p class="kind">Plugin · C++</p><h3>Vehicle Dynamics</h3>
+        <p>A physics-based car with suspension, tires, drivetrain and aerodynamics, plus an interactive HUD, sensors and hooks for reinforcement learning.</p>
+        <div class="chips"><span>Unreal Engine 5</span><span>Chaos physics</span><span>Sensors</span></div>
+        <div class="acts"><a class="btn primary" href="https://www.fab.com/listings/86e8e62b-caf1-4cb6-a589-7d7cf601143f" target="_blank" rel="noopener">View on Fab &nearr;</a></div></div>
+    </article>
+    <article class="card" id="sensor-simulation">
+      <div class="thumb"><img src="../assets/picks/lidar.jpg" alt="LiDAR Simulation plugin cover" loading="lazy" width="960" height="540"></div>
+      <div class="body"><p class="kind">Plugin · Sensors</p><h3>LiDAR Simulation</h3>
+        <p>Simulated LiDAR, radar and ground truth that react to rain, fog and snow, for testing perception before a real drive.</p>
+        <div class="chips"><span>Unreal Engine 5</span><span>Point cloud</span><span>Weather</span></div>
+        <div class="acts"><a class="btn primary" href="https://www.fab.com/listings/c172b7cc-627b-4665-a35b-3af1f253486c" target="_blank" rel="noopener">View on Fab &nearr;</a></div></div>
+    </article>
+    <article class="card" id="vr-drone-cockpit">
+      <div class="thumb"><img src="../assets/picks/drone.jpg" alt="VR-Drone Cockpit cover" loading="lazy" width="960" height="540"></div>
+      <div class="body"><p class="kind">VR project</p><h3>VR-Drone Cockpit</h3>
+        <p>A VTOL drone flown with your hands on a glass cockpit, with an attitude indicator, live telemetry and per-rotor output.</p>
+        <div class="chips"><span>UE 5.8</span><span>VTOL</span><span>Telemetry HUD</span></div>
+        <div class="acts"><a class="btn primary" href="https://www.fab.com/listings/fff21d70-c83f-4411-ad23-cbed73a1895c" target="_blank" rel="noopener">View on Fab &nearr;</a></div></div>
+    </article>
+    <article class="card" id="xr-keypad">
+      <div class="thumb"><img src="../assets/tabs/xr-keypad.jpg" alt="XR-Keypad demo map: a secure access terminal" loading="lazy" width="1280" height="720"></div>
+      <div class="body"><p class="kind">Plugin · XR input</p><h3>XR-Keypad</h3>
+        <p>A hand-tracked keypad: poke or pinch the keys, point with a ray, or use controllers and mouse. Ships with a ready-to-run demo map.</p>
+        <div class="chips"><span>UE 5.8</span><span>Hand tracking</span><span>Blueprint + C++</span></div>
+        <div class="acts"><a class="btn primary" href="https://www.fab.com/listings/28274d1c-dfe2-44cf-a471-12638ffcfc6f" target="_blank" rel="noopener">View on Fab &nearr;</a></div></div>
+    </article>
+    <article class="card" id="space-station">
+      <div class="thumb ph" aria-hidden="true">VR-Space<br>Station</div>
+      <div class="body"><p class="kind">VR template</p><h3>VR-Space Station</h3>
+        <p>A modular sci-fi space station with optimized VR controls, glass and metal materials and Niagara effects, ready to customize.</p>
+        <div class="chips"><span>Unreal Engine 5</span><span>OpenXR</span><span>Niagara</span></div>
+        <div class="acts"><a class="btn primary" href="https://www.fab.com/listings/2fe19cdf-d7ae-4ebb-a93a-5735a8c1915e" target="_blank" rel="noopener">View on Fab &nearr;</a></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="samples" aria-labelledby="freeT">
+  <div class="sec-head">
+    <div><p class="eyebrow">Free samples</p><h2 id="freeT">Try before you buy</h2></div>
+    <p>Send your name and email and I will reply with the download link. Windows 10/11, desktop or VR.</p>
+  </div>
+  <div class="grid">
+    <article class="card free" id="xr-pilot-sample">
+      <div class="thumb"><img src="../assets/poster/pilot/hands.jpg" alt="XR-Pilot cockpit with tracked hands" loading="lazy" width="1280" height="720"></div>
+      <div class="body"><p class="kind">Free sample</p><h3>XR-Pilot sample</h3>
+        <p>Fly the VR jet cockpit on Meta Quest 2/3 or SteamVR, or on the desktop with keyboard and gamepad.</p>
+        <div class="acts"><a class="btn primary" href="mailto:surjit.saikia@outlook.com?subject=Download%20request%3A%20XR-Pilot%20sample" data-request="XR-Pilot sample">Request download</a><a class="btn" href="../xr-pilot-download/#howto">How to run</a></div></div>
+    </article>
+    <article class="card free" id="xr-drive">
+      <div class="thumb"><img src="../assets/picks/drive.jpg" alt="XR-Drive: Formula 1 car on the LED race loop" loading="lazy" width="960" height="540"></div>
+      <div class="body"><p class="kind">Free sample</p><h3>XR-Drive</h3>
+        <p>Race AI cars with keyboard and mouse, or press Enter VR and sit in the car with a headset.</p>
+        <div class="acts"><a class="btn primary" href="mailto:surjit.saikia@outlook.com?subject=Download%20request%3A%20XR-Drive" data-request="XR-Drive">Request download</a><a class="btn" href="../xr-drive-download/">Details</a></div></div>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span>© XR Dynamics Lab · Virtual Dimension</span>
+  <nav aria-label="Footer"><a href="../">Home</a><a href="../#contact">Contact</a><a href="https://www.linkedin.com/in/surajit-saikia-phd-55b717101/" target="_blank" rel="noopener">About me</a></nav>
+</footer>
+<script src="../assets/request-download.js"></script>
+</body>
+</html>
